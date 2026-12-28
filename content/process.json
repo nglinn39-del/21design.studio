@@ -1,0 +1,90 @@
+{
+  "section": {
+    "vi": {
+      "label": "Quy trình làm việc",
+      "headline": {
+        "primary": "Năm bước,",
+        "secondary": "không bất ngờ."
+      }
+    },
+    "en": {
+      "label": "Our work process",
+      "headline": {
+        "primary": "Five steps,",
+        "secondary": "no surprises."
+      }
+    }
+  },
+  "behavior": {
+    "layout": "5 vòng tròn xếp đều quanh quỹ đạo, bắt đầu từ đỉnh, theo chiều kim đồng hồ",
+    "states": [
+      "default",
+      "active"
+    ],
+    "defaultActive": "listen",
+    "onClick": "vòng được bấm thành active, mô tả ở giữa quỹ đạo đổi theo",
+    "circleLabelFormat": "{index}. {title}"
+  },
+  "steps": [
+    {
+      "id": "listen",
+      "number": "01",
+      "vi": {
+        "title": "Lắng nghe",
+        "description": "Hiểu mục tiêu kinh doanh, người dùng và giới hạn của dự án trước khi bắt tay vào thiết kế."
+      },
+      "en": {
+        "title": "Listen",
+        "description": "We learn your business goals, your users and the project’s constraints before any design starts."
+      }
+    },
+    {
+      "id": "define",
+      "number": "02",
+      "vi": {
+        "title": "Định hướng",
+        "description": "Research, vẽ user flow và wireframe để chốt phạm vi rõ ràng ngay từ đầu."
+      },
+      "en": {
+        "title": "Define",
+        "description": "Research, user flows and wireframes to lock a clear scope from day one."
+      }
+    },
+    {
+      "id": "design",
+      "number": "03",
+      "vi": {
+        "title": "Thiết kế",
+        "description": "Thiết kế UI hi-fi và prototype, chỉnh sửa theo từng vòng góp ý của bạn."
+      },
+      "en": {
+        "title": "Design",
+        "description": "Hi-fi UI and prototypes, refined round by round with your feedback."
+      }
+    },
+    {
+      "id": "handoff",
+      "number": "04",
+      "vi": {
+        "title": "Bàn giao",
+        "description": "File Figma chuẩn component, kèm spec và hỗ trợ dev trong lúc dựng."
+      },
+      "en": {
+        "title": "Handoff",
+        "description": "Component-ready Figma files with specs, plus support while your developers build."
+      }
+    },
+    {
+      "id": "support",
+      "number": "05",
+      "vi": {
+        "title": "Đồng hành",
+        "description": "Kiểm tra bản build trước khi ra mắt và tiếp tục tối ưu sau đó."
+      },
+      "en": {
+        "title": "Support",
+        "description": "We check the build before launch and keep improving it afterwards."
+      }
+    }
+  ]
+}

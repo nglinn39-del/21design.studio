@@ -1,0 +1,31 @@
+.hero { position: relative; padding-top: 96px; overflow: hidden; }
+.graphic { display: none; }
+.inner { position: relative; display: grid; gap: 32px; padding-block: 48px; }
+.details { display: grid; gap: 24px; padding-block: 24px; border-top: 1px solid var(--border-default); }
+.meta { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+.meta div { display: grid; gap: 8px; align-content: start; }
+.meta dd { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.intro { display: grid; gap: 24px; }
+.buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.book { width: 100%; min-height: 58px; }
+
+@media (min-width: 768px) {
+  .inner h1 { max-width: 688px; }
+  .inner { gap: 48px; padding-block: 72px; }
+  .details { gap: 32px; }
+  .meta { gap: 48px; }
+  .meta dd { font-size: 18px; }
+  .buttons { flex-direction: row; }
+  .book { width: auto; min-height: 48px; }
+}
+@media (min-width: 1280px) {
+  .inner h1 { max-width: 925px; }
+  .graphic { display: block; position: absolute; top: 0; left: calc(50% + 138px); width: 582px; height: 622px; }
+  .inner { gap: 64px; padding-block: 96px; }
+  .details { grid-template-columns: minmax(0, 652fr) minmax(0, 508fr); gap: 120px; }
+  .meta { flex-wrap: nowrap; justify-content: space-between; gap: 24px; }
+  .meta dd { max-width: 180px; font-size: 20px; }
+  .meta div:first-child { width: 180px; }
+  .meta div:nth-child(2) { width: 233px; }
+  .meta div:last-child { width: 180px; }
+}

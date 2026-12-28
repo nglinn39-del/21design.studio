@@ -1,0 +1,212 @@
+{
+  "section": {
+    "vi": {
+      "label": "Dịch vụ",
+      "heading": {
+        "home": {
+          "main": "Một phần của nhóm,",
+          "script": "không chỉ là đối tác."
+        },
+        "studio": {
+          "main": "Những việc chúng mình",
+          "script": "làm tốt nhất."
+        }
+      },
+      "intro": "Làm việc ngay trong kênh chat và file của bạn, cập nhật hằng tuần và tiếp tục đồng hành sau ngày ra mắt. Dự án nhỏ hay dài hạn đều có gói phù hợp.",
+      "cta": "Xem quy trình"
+    },
+    "en": {
+      "label": "Services",
+      "heading": {
+        "home": {
+          "main": "Part of your team,",
+          "script": "not just a vendor."
+        }
+      },
+      "intro": "We work right inside your chat and files, share weekly updates and stay with the product after launch. Small project or long-term, there is a plan that fits.",
+      "cta": "How we work"
+    }
+  },
+  "behavior": {
+    "type": "accordion",
+    "iconClosed": "+",
+    "iconOpen": "−",
+    "toggleOn": "click row header",
+    "note": "Dòng 01 mở sẵn khi tải trang."
+  },
+  "items": [
+    {
+      "id": "user-research-ux-audit",
+      "number": "01",
+      "defaultOpen": true,
+      "vi": {
+        "title": "Nghiên cứu người dùng & UX audit",
+        "description": "Tìm ra chỗ người dùng đang vướng trước khi vẽ thêm màn mới. Hợp với sản phẩm đang chạy cần tăng chuyển đổi hoặc giảm phàn nàn.",
+        "tags": [
+          "UX research",
+          "Phỏng vấn người dùng",
+          "UX audit",
+          "Usability testing"
+        ]
+      },
+      "en": {
+        "title": "User research & UX audit",
+        "description": "Find where users get stuck before designing another screen. A good fit for live products that need more conversions or fewer complaints.",
+        "tags": [
+          "UX research",
+          "User interviews",
+          "UX audit",
+          "Usability testing"
+        ]
+      }
+    },
+    {
+      "id": "mobile-app-design",
+      "number": "02",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Thiết kế app di động",
+        "description": "UX/UI trọn vẹn cho app iOS và Android, từ luồng người dùng đến giao diện hoàn chỉnh.",
+        "tags": [
+          "User flow",
+          "Wireframe",
+          "UI",
+          "Prototype"
+        ]
+      },
+      "en": {
+        "title": "Mobile app design",
+        "description": "End-to-end UX/UI for iOS and Android apps, from user flows to polished screens.",
+        "tags": [
+          "User flow",
+          "Wireframe",
+          "UI",
+          "Prototype"
+        ]
+      }
+    },
+    {
+      "id": "website-landing-page",
+      "number": "03",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Website & landing page",
+        "description": "Website giới thiệu và landing page rõ thông điệp, đọc tốt trên mọi màn hình và sẵn sàng chạy quảng cáo.",
+        "tags": [
+          "Website",
+          "Landing page",
+          "Responsive",
+          "Nhận diện"
+        ]
+      },
+      "en": {
+        "title": "Website & landing page",
+        "description": "Websites and landing pages with a clear message, easy to read on any screen and ready for ad campaigns.",
+        "tags": [
+          "Website",
+          "Landing page",
+          "Responsive",
+          "Brand identity"
+        ]
+      }
+    },
+    {
+      "id": "dashboard-internal-tools",
+      "number": "04",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Dashboard & công cụ nội bộ",
+        "description": "Sắp xếp dữ liệu phức tạp thành màn hình dễ đọc, để đội vận hành làm việc nhanh hơn mỗi ngày.",
+        "tags": [
+          "Dashboard",
+          "CMS",
+          "Trực quan hoá dữ liệu",
+          "Quản trị"
+        ]
+      },
+      "en": {
+        "title": "Dashboards & internal tools",
+        "description": "Complex data turned into clear screens, so operations teams work faster every day.",
+        "tags": [
+          "Dashboard",
+          "CMS",
+          "Data visualisation",
+          "Admin"
+        ]
+      }
+    },
+    {
+      "id": "design-system",
+      "number": "05",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Design system",
+        "description": "Bộ component và token dùng chung, giúp sản phẩm nhất quán và đội ngũ ra tính năng mới nhanh hơn.",
+        "tags": [
+          "Foundation",
+          "Component",
+          "Token",
+          "Tài liệu hướng dẫn"
+        ]
+      },
+      "en": {
+        "title": "Design system",
+        "description": "Shared components and tokens that keep the product consistent and help your team ship new features faster.",
+        "tags": [
+          "Foundation",
+          "Components",
+          "Tokens",
+          "Documentation"
+        ]
+      }
+    },
+    {
+      "id": "prototype-dev-handoff",
+      "number": "06",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Prototype & bàn giao cho dev",
+        "description": "Prototype bấm thử được để kiểm chứng ý tưởng, kèm file bàn giao rõ ràng để dev dựng đúng ngay từ lần đầu.",
+        "tags": [
+          "Prototype",
+          "Spec",
+          "Dev handoff",
+          "QA giao diện"
+        ]
+      },
+      "en": {
+        "title": "Prototyping & dev handoff",
+        "description": "Clickable prototypes to test ideas, plus clear handoff files so developers build it right the first time.",
+        "tags": [
+          "Prototype",
+          "Spec",
+          "Dev handoff",
+          "UI QA"
+        ]
+      }
+    },
+    {
+      "id": "monthly-retainer",
+      "number": "07",
+      "defaultOpen": false,
+      "vi": {
+        "title": "Đồng hành dài hạn theo tháng",
+        "description": "Gói theo tháng cho sản phẩm cần thiết kế liên tục: ưu tiên việc gấp, review định kỳ và hỗ trợ sau ngày ra mắt.",
+        "tags": [
+          "Gói tháng",
+          "Review định kỳ",
+          "Hỗ trợ sau ra mắt"
+        ]
+      },
+      "en": {
+        "title": "Monthly retainer",
+        "description": "A monthly plan for products that need design all the time: urgent tasks first, regular reviews and support after launch.",
+        "tags": [
+          "Monthly plan",
+          "Regular reviews",
+          "Post-launch support"
+        ]
+      }
+    }
+  ]
+}

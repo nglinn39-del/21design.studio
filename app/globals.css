@@ -1,0 +1,113 @@
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/BricolageGrotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Playwrite US Trad"; src: url("../fonts/PlaywriteUSTrad.woff2") format("woff2"); font-weight: 100 400; font-display: swap; }
+
+/* Token lấy từ Foundation trong Figma. Mặc định là mobile, đè lên ở tablet và desktop. */
+:root {
+  --bg-surface: #f9f8f3;
+  --bg-canvas: #f0e9e2;
+  --bg-inverse: #231f1b;
+  --bg-accent: #a8441f;
+  --bg-accent-secondary: #5383b5;
+  --text-primary: #231f1b;
+  --text-secondary: #4d4843;
+  --text-muted: #6f6a64;
+  --text-inverse: #f9f8f3;
+  --text-brand: #c0502a;
+  --text-brand-secondary: #5383b5;
+  --accent-secondary: #3f6a96;
+  --border-default: #d7d2c8;
+  --border-subtle: #ece8df;
+  --danger: #b4483a;
+
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Manrope", sans-serif;
+  --font-script: "Playwrite US Trad", cursive;
+
+  --display: min(38px, 10.13vw);
+  --display-script: min(30px, 8vw);
+  --h2: min(34px, 9.07vw);
+  --h2-script: min(26px, 6.93vw);
+  --h3: 20px;
+  --lead: 17px;
+  --label: 16px;
+  --caption: 11px;
+  --button: 15px;
+  --field: 15px;
+
+  --gutter: 20px;
+  --section: 64px;
+}
+
+/* Vùng nền tối dùng bộ màu Dark của Foundation. */
+.dark {
+  --bg-surface: #f9f8f3;
+  --bg-canvas: #231f1b;
+  --bg-inverse: #f9f8f3;
+  --bg-accent: #e38a63;
+  --bg-accent-secondary: #7fa3cb;
+  --text-primary: #f9f8f3;
+  --text-secondary: #d7d2c8;
+  --text-muted: #a9a39a;
+  --text-inverse: #231f1b;
+  --text-brand-secondary: #7fa3cb;
+  --border-default: #4d4843;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --display: 72px;
+    --display-script: 46px;
+    --h2: 48px;
+    --h2-script: 32px;
+    --h3: 22px;
+    --lead: 18px;
+    --label: 17px;
+    --caption: 12px;
+    --field: 16px;
+    --gutter: 40px;
+    --section: 96px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --display: 100px;
+    --display-script: 62px;
+    --h2: 64px;
+    --h2-script: 40px;
+    --h3: 24px;
+    --lead: 20px;
+    --label: 18px;
+    --button: 16px;
+    --gutter: 80px;
+    --section: 128px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; }
+svg * { vector-effect: non-scaling-stroke; }
+:focus-visible { outline: 2px solid var(--text-brand-secondary); outline-offset: 3px; }
+
+.container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.display, .h2 { font-family: var(--font-display); font-weight: 700; }
+.display { font-size: var(--display); line-height: 1.08; }
+.h2 { font-size: var(--h2); line-height: 1.15; }
+.script { font-family: var(--font-script); font-weight: 400; line-height: 0; }
+.display .script { font-size: var(--display-script); }
+.h2 .script { font-size: var(--h2-script); line-height: 1.85; }
+.lead { font-size: var(--lead); line-height: 1.6; }
+.caption { font-size: var(--caption); font-weight: 600; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

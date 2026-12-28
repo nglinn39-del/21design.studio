@@ -1,0 +1,32 @@
+.panel { padding: 64px 20px; border-radius: 40px; background: var(--bg-canvas); color: var(--text-primary); }
+.label { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: var(--label); font-weight: 600; line-height: 1.5; color: var(--text-secondary); }
+.muted { color: var(--text-muted); }
+.orbit { display: none; }
+.list { margin-top: 32px; }
+.list li { display: grid; gap: 8px; padding: 20px 0; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.list h3 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+.list li:first-child h3 { color: #ff6600; }
+.list p { font-size: 15px; line-height: 1.6; opacity: 0.75; }
+
+@media (min-width: 768px) {
+  .panel { padding: 96px 40px; }
+  .label { margin-bottom: 36px; }
+  .list { display: none; }
+  /* Vị trí các vòng tính theo khung 712 × 685 của thiết kế desktop. */
+  .orbit { position: relative; display: block; width: 100%; max-width: 608px; aspect-ratio: 712 / 685; margin: 48px auto 0; container-type: inline-size; }
+  .ring { position: absolute; left: 9.26%; top: 11.68%; width: 81.46%; aspect-ratio: 1; border: 1px solid var(--border-default); border-radius: 50%; }
+  .step { position: absolute; width: 22.47%; aspect-ratio: 1; border-radius: 50%; background: var(--bg-inverse); color: var(--text-inverse); font-size: 2.25cqw; font-weight: 600; line-height: 1; transition: background-color 0.25s; }
+  .step:nth-of-type(1) { left: 38.76%; top: 0; }
+  .step:nth-of-type(2) { left: 77.53%; top: 29.2%; }
+  .step:nth-of-type(3) { left: 62.64%; top: 76.64%; }
+  .step:nth-of-type(4) { left: 14.75%; top: 76.64%; }
+  .step:nth-of-type(5) { left: 0; top: 29.2%; }
+  .step[aria-pressed="true"] { background: var(--bg-accent-secondary); }
+  .description { position: absolute; left: 50%; top: 54.16%; width: 45%; transform: translate(-50%, -50%); font-size: 2.81cqw; line-height: 1.6; text-align: center; }
+}
+@media (min-width: 1280px) {
+  .panel { padding: 128px 64px; }
+  .label { margin-bottom: 48px; }
+  .orbit { max-width: 712px; margin-top: 74px; margin-bottom: 65px; }
+}
+@media (hover: hover) { .step:hover:not([aria-pressed="true"]) { background: var(--bg-accent); } }

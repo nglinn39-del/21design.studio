@@ -1,0 +1,33 @@
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; }
+.panel { display: grid; gap: 40px; padding: 32px 20px; border-radius: 24px; background: var(--bg-canvas); color: var(--text-primary); }
+.intro { display: grid; align-content: center; gap: 24px; }
+.intro p { max-width: 540px; color: var(--text-secondary); }
+.form { --bg-inverse: #231f1b; --text-inverse: #f9f8f3; --text-primary: #231f1b; --text-secondary: #4d4843; --text-muted: #6f6a64; --border-default: #d7d2c8; display: grid; gap: 24px; min-width: 0; padding: 48px 20px; border-radius: 24px; background: var(--bg-surface); color: var(--text-primary); font-size: var(--field); }
+.field { display: grid; gap: 8px; color: var(--text-secondary); }
+.field input, .field textarea { width: 100%; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary); line-height: 1.6; }
+.field textarea { display: block; min-height: 140px; resize: vertical; }
+.field ::placeholder { color: var(--text-muted); opacity: 1; }
+.field :is(input, textarea):focus { outline: 0; border-color: #a8441f; box-shadow: 0 0 0 1px #a8441f, 0 0 0 4px rgb(196 161 89 / 0.22); }
+.field [aria-invalid="true"] { border-color: var(--danger); }
+.error { color: var(--danger); }
+.group { display: grid; gap: 12px; min-width: 0; }
+.group legend { float: left; padding: 0; font-size: var(--button); font-weight: 600; line-height: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; clear: both; }
+.chip { position: relative; display: block; padding: 12px 20px; border: 1px solid var(--border-default); border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.chip:has(:checked) { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse); }
+.chip:has(:focus-visible) { outline: 2px solid #5383b5; outline-offset: 2px; }
+.submit { justify-content: center; }
+/* iOS tự phóng to trang khi ô nhập có cỡ chữ dưới 16px. */
+@media (pointer: coarse) { .field input, .field textarea { font-size: 16px; } }
+
+@media (min-width: 768px) {
+  .wrap { padding-inline: 40px; }
+  .panel { padding: 48px 40px; }
+  .form { padding: 48px 40px; }
+}
+@media (min-width: 1280px) {
+  .wrap { padding-inline: 48px; }
+  .panel { grid-template-columns: minmax(0, 496fr) minmax(0, 640fr); gap: 80px; padding: 64px; }
+  .form { padding: 48px; }
+}
