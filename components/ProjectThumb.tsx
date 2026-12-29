@@ -63,7 +63,7 @@ function Crm() {
       <Piece src={`${dir}/ribbon.webp`} frame={[182.82, 14.87, 323.2, 319.2]} motion="spin" />
       <Piece src={`${dir}/title.webp`} frame={title} />
       <Piece src={`${dir}/accent.webp`} frame={title} box={[46, 231, 25, 18]} motion="snap" />
-      <Group at={[305, 190]} motion="fly" vars={{ "--ix": -330, "--iy": 330, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
+      <Group at={[305, 190]} motion="fly" vars={{ "--ix": -191, "--iy": 191, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
         <Piece src={`${dir}/phone-1.webp`} frame={[236.85, 28.64, 136.33, 323.33]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
       </Group>
       <Group at={[454, 239]} motion="fly" vars={{ "--ix": 330, "--iy": -330, "--ir": 75, "--iry": -60, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
