@@ -32,13 +32,12 @@
     "iconClosed": "+",
     "iconOpen": "−",
     "toggleOn": "click row header",
-    "note": "Dòng 01 mở sẵn khi tải trang."
+    "note": "Mặc định đóng hết, mỗi lúc chỉ mở một dòng."
   },
   "items": [
     {
       "id": "user-research-ux-audit",
       "number": "01",
-      "defaultOpen": true,
       "vi": {
         "title": "Nghiên cứu người dùng & UX audit",
         "description": "Tìm ra chỗ người dùng đang vướng trước khi vẽ thêm màn mới. Hợp với sản phẩm đang chạy cần tăng chuyển đổi hoặc giảm phàn nàn.",
@@ -63,7 +62,6 @@
     {
       "id": "mobile-app-design",
       "number": "02",
-      "defaultOpen": false,
       "vi": {
         "title": "Thiết kế app di động",
         "description": "UX/UI trọn vẹn cho app iOS và Android, từ luồng người dùng đến giao diện hoàn chỉnh.",
@@ -88,7 +86,6 @@
     {
       "id": "website-landing-page",
       "number": "03",
-      "defaultOpen": false,
       "vi": {
         "title": "Website & landing page",
         "description": "Website giới thiệu và landing page rõ thông điệp, đọc tốt trên mọi màn hình và sẵn sàng chạy quảng cáo.",
@@ -113,7 +110,6 @@
     {
       "id": "dashboard-internal-tools",
       "number": "04",
-      "defaultOpen": false,
       "vi": {
         "title": "Dashboard & công cụ nội bộ",
         "description": "Sắp xếp dữ liệu phức tạp thành màn hình dễ đọc, để đội vận hành làm việc nhanh hơn mỗi ngày.",
@@ -138,7 +134,6 @@
     {
       "id": "design-system",
       "number": "05",
-      "defaultOpen": false,
       "vi": {
         "title": "Design system",
         "description": "Bộ component và token dùng chung, giúp sản phẩm nhất quán và đội ngũ ra tính năng mới nhanh hơn.",
@@ -163,7 +158,6 @@
     {
       "id": "prototype-dev-handoff",
       "number": "06",
-      "defaultOpen": false,
       "vi": {
         "title": "Prototype & bàn giao cho dev",
         "description": "Prototype bấm thử được để kiểm chứng ý tưởng, kèm file bàn giao rõ ràng để dev dựng đúng ngay từ lần đầu.",
@@ -188,7 +182,6 @@
     {
       "id": "monthly-retainer",
       "number": "07",
-      "defaultOpen": false,
       "vi": {
         "title": "Đồng hành dài hạn theo tháng",
         "description": "Gói theo tháng cho sản phẩm cần thiết kế liên tục: ưu tiên việc gấp, review định kỳ và hỗ trợ sau ngày ra mắt.",

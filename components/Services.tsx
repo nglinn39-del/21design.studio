@@ -8,14 +8,8 @@ import styles from "./Services.module.css";
 
 export function Services({ t }: { t: Dictionary }) {
   const { services } = t;
-  const [open, setOpen] = useState(() => new Set(services.items.filter((item) => item.defaultOpen).map((item) => item.id)));
-
-  const toggle = (id: string) =>
-    setOpen((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  // Mỗi lúc chỉ mở một dịch vụ, mặc định đóng hết.
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <section className={`container ${styles.section}`} id="services">
@@ -29,11 +23,11 @@ export function Services({ t }: { t: Dictionary }) {
       </div>
       <ul>
         {services.items.map((item) => {
-          const isOpen = open.has(item.id);
+          const isOpen = open === item.id;
           return (
             <li key={item.id} className={`${styles.item} ${isOpen ? styles.open : ""}`}>
               <h3>
-                <button type="button" className={styles.toggle} aria-expanded={isOpen} aria-controls={`service-${item.id}`} onClick={() => toggle(item.id)}>
+                <button type="button" className={styles.toggle} aria-expanded={isOpen} aria-controls={`service-${item.id}`} onClick={() => setOpen(isOpen ? null : item.id)}>
                   <span className={styles.number}>{item.number}</span>
                   <span>{item.title}</span>
                   <span className={styles.sign} aria-hidden="true">{isOpen ? "−" : "+"}</span>

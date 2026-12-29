@@ -86,7 +86,7 @@ export function getDictionary(lang: Lang) {
     services: {
       ...services.section[lang],
       heading,
-      items: services.items.map((item) => ({ id: item.id, number: item.number, defaultOpen: item.defaultOpen, ...item[lang] })),
+      items: services.items.map((item) => ({ id: item.id, number: item.number, ...item[lang] })),
     },
     process: {
       ...process.section[lang],
