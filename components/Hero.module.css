@@ -33,7 +33,8 @@
   .inner h1 { max-width: 688px; }
   .inner { gap: 48px; padding-block: 72px; }
   .details { gap: 32px; }
-  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  /* Xếp dọc như mobile để chừa bên phải cho biểu tượng 21. */
+  .meta { flex-direction: column; gap: 24px; }
   .meta dd { font-size: 18px; }
   .buttons { flex-direction: row; }
   .book { width: auto; min-height: 48px; }
@@ -43,7 +44,7 @@
   .inner h1 { max-width: 850px; min-height: 3.24em; align-content: center; }
   .inner { gap: 64px; padding-block: 96px; }
   .details { grid-template-columns: minmax(0, 652fr) minmax(0, 508fr); gap: 120px; }
-  .meta { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 24px; }
+  .meta { flex-flow: row nowrap; justify-content: space-between; gap: 24px; }
   .meta dd { max-width: 220px; font-size: 20px; }
   .meta div:first-child { width: 180px; }
   .meta div:nth-child(2) { width: 233px; }

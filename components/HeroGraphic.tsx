@@ -63,7 +63,7 @@ void main() {
   sigma = min(sqrt(sigma * sigma + 4.0), 31.9);
 
   // Hạt phim: xê dịch điểm lấy mẫu, giống hiệu ứng Texture trong Figma.
-  vec2 grain = (hash(floor(px / 1.6) + seed) - 0.5) * 8.0;
+  vec2 grain = (hash(floor(px / 1.05) + seed) - 0.5) * 8.0;
   vec2 q = (px + grain) / SIZE;
 
   float i = sigma < 4.0 ? 0.0 : sigma < 9.0 ? 1.0 : sigma < 16.0 ? 2.0 : sigma < 23.0 ? 3.0 : 4.0;
@@ -93,7 +93,6 @@ export function HeroGraphic() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const wide = window.matchMedia("(min-width: 1280px)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!canvas || calm.matches) {
       setMode("still");
@@ -104,7 +103,7 @@ export function HeroGraphic() {
     let cancelled = false;
 
     const start = () => {
-      if (stop || !wide.matches) return;
+      if (stop) return;
       const image = new Image();
       stop = () => { image.onload = null; };
       image.onerror = () => setMode("still");
@@ -120,10 +119,8 @@ export function HeroGraphic() {
     };
 
     start();
-    wide.addEventListener("change", start);
     return () => {
       cancelled = true;
-      wide.removeEventListener("change", start);
       stop?.();
     };
   }, []);
