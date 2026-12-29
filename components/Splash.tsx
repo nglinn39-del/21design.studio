@@ -5,6 +5,7 @@ import { asset } from "@/lib/site";
 import { buttonClass } from "./Button";
 import { ButtonContent } from "./ButtonContent";
 import styles from "./Splash.module.css";
+import { createDust } from "./splashDust";
 
 /** Thông số chỉnh nhanh. Độ dài tính theo khung rộng 1440, thời gian tính bằng giây. */
 const MOTION = {
@@ -22,11 +23,6 @@ const MOTION = {
   intro: 1.5,
   exit: 1.15,
 };
-
-/** Hạt nhỏ rải phía sau chữ, hạt lớn tỏa sáng ở phía trước. Tất cả trôi rất chậm quanh tâm và nhấp nháy nhẹ. */
-const SPARKS = { count: 1300, countSmall: 560, turn: 240, glow: 0.09 };
-
-type Spark = { reach: number; angle: number; speed: number; light: number; size: number; phase: number; beat: number; glow: boolean };
 
 type Ring = { sprite: HTMLCanvasElement; radius: number; width: number; height: number };
 
@@ -82,48 +78,15 @@ function drawArc(radius: number, scale: number, color: string, family: string): 
   return { sprite: canvas, radius: outer, width, height };
 }
 
-function makeSparks(count: number): Spark[] {
-  return Array.from({ length: count }, () => {
-    const k = Math.random();
-    const glow = Math.random() < SPARKS.glow;
-    return {
-      reach: 0.16 + 0.84 * Math.random(),
-      angle: Math.random() * 2 * Math.PI,
-      speed: ((2 * Math.PI) / SPARKS.turn) * (0.6 + Math.random() * 0.8),
-      light: glow ? 1 : 0.4 + 0.6 * k * k,
-      size: glow ? 1.8 + 1.9 * k * k : 1.1 + 1.1 * k * k,
-      phase: Math.random() * 2 * Math.PI,
-      beat: (2 * Math.PI) / (3 + Math.random() * 5),
-      glow,
-    };
-  });
-}
-
-/** Một đốm sáng mềm vẽ sẵn, dùng chung cho các hạt lớn. */
-function drawGlow(color: string): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 64;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return canvas;
-  const tint = (alpha: number) => `color-mix(in srgb, ${color} ${alpha}%, transparent)`;
-  const light = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  light.addColorStop(0, tint(100));
-  light.addColorStop(0.12, tint(85));
-  light.addColorStop(0.28, tint(24));
-  light.addColorStop(1, tint(0));
-  ctx.fillStyle = light;
-  ctx.fillRect(0, 0, 64, 64);
-  return canvas;
-}
-
 /**
- * Màn mở đầu: chữ 21design.studio xoay quanh biểu tượng 21, phủ kín trang cho tới khi khách bấm vào.
+ * Màn mở đầu: chữ 21design.studio và bụi sáng xoay quanh biểu tượng 21, phủ kín trang cho tới khi khách bấm vào.
  * `fade`: hiện dần lên trên trang đang xem, dùng khi khách bấm logo để quay lại.
  * `onEnter` chạy lúc bắt đầu mở ra (trang bên dưới diễn phần mở màn), `onDone` khi màn này đã tan hết.
  */
 export function Splash({ label, fade = false, onEnter, onDone }: { label: string; fade?: boolean; onEnter: () => void; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const dustRef = useRef<HTMLCanvasElement>(null);
   const leave = useRef(() => {});
   const [leaving, setLeaving] = useState(false);
   const callbacks = useRef({ onEnter, onDone });
@@ -140,9 +103,12 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
     const ground = css.getPropertyValue("--bg-canvas").trim();
     const family = css.getPropertyValue("--font-display").trim();
 
+    // Màu chữ (#rrggbb) đổi sang số cho card đồ họa.
+    const color = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16) / 255 || 0) as [number, number, number];
+    const dust = dustRef.current && createDust(dustRef.current, color);
+    let frames = 0, spent = 0;
+
     let rings: Ring[] = [];
-    let sparks: Spark[] = [];
-    const glow = drawGlow(ink);
     let width = 0, height = 0, unit = 1, ratio = 1;
     let frame = 0, last = 0, clock = 0, gone = -1, cancelled = false;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -154,9 +120,8 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       unit = (node.querySelector("img")?.offsetWidth ?? MOTION.symbol) / MOTION.symbol;
+      dust?.resize(width, height, ratio);
       const reach = Math.hypot(width, height) / 2 + MOTION.drift * 2;
-      const count = width < 768 ? SPARKS.countSmall : SPARKS.count;
-      if (sparks.length !== count) sparks = makeSparks(count);
       rings = [];
       for (let i = 0; i < MOTION.rings; i++) {
         const radius = MOTION.firstRadius * MOTION.growth ** i * unit;
@@ -167,7 +132,18 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
     };
 
     const draw = (now: number) => {
-      const delta = Math.min((now - (last || now)) / 1000, 0.05);
+      const passed = now - (last || now);
+      const delta = Math.min(passed / 1000, 0.05);
+      // Đo tốc độ thật vài giây một lần, chậm thì bớt hạt.
+      if (dust && gone < 0 && clock > 1 && passed < 400) {
+        frames += 1;
+        spent += passed;
+        if (spent > 900) {
+          if (spent / frames > 26) dust.lighten();
+          frames = 0;
+          spent = 0;
+        }
+      }
       last = now;
       clock += delta;
       if (gone >= 0) gone += delta;
@@ -191,28 +167,10 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
 
       // Lúc vào trang, các vòng chữ lao về phía người xem.
       const rush = calm ? 1 : 1 + 2.6 * out * out * out + 0.5 * out;
-      // Hạt nằm sau chữ, xa gần khác nhau nên lúc vào trang chúng lướt qua người xem.
-      const appear = calm ? 1 : Math.min(clock / 2, 1);
-      const spread = (Math.hypot(width, height) / 2) * ratio;
-      ctx.fillStyle = ink;
-      const scatter = (front: boolean) => sparks.forEach((spark) => {
-        if (spark.glow !== front) return;
-        const angle = spark.angle + (calm ? 0 : spark.speed * clock);
-        const far = spark.reach * spread * rush;
-        const x = canvas.width / 2 + Math.cos(angle) * far - pointer.x * MOTION.drift * 0.4 * ratio;
-        const y = canvas.height / 2 + Math.sin(angle) * far - pointer.y * MOTION.drift * 0.4 * ratio;
-        if (x < 0 || y < 0 || x > canvas.width || y > canvas.height) return;
-        ctx.globalAlpha = spark.light * appear * (calm ? 0.8 : 0.62 + 0.38 * Math.sin(spark.phase + clock * spark.beat));
-        const size = spark.size * ratio;
-        if (spark.glow) ctx.drawImage(glow, x - size * 4, y - size * 4, size * 8, size * 8);
-        else ctx.fillRect(x, y, size, size);
-      });
-      scatter(false);
-
       rings.forEach((ring, i) => {
         const p = calm ? 1 : Math.min(Math.max((clock - 0.25 - i * 0.07) / MOTION.intro, 0), 1);
         const settle = 1 - (1 - p) ** 4;
-        const alpha = Math.min(p * 2.5, 1) * Math.max(1 - i * 0.07, 0.4);
+        const alpha = Math.min(p * 2.5, 1) * Math.max(1 - i * 0.07, 0.4) * (dust ? Math.min(0.14 + i * 0.26, 1) : 1); // Nhường chỗ cho bụi ở sát tâm.
         if (!alpha || !ring.sprite.width || !ring.sprite.height) return;
         const way = i % 2 ? 1 : -1; // Vòng trong cùng quay ngược chiều kim đồng hồ.
         const spin = calm ? 0 : way * ((clock * 2 * Math.PI) / MOTION.turn - (1 - settle) * 0.7);
@@ -229,8 +187,12 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
         }
       });
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      scatter(true);
+      const wake = calm ? 1 : Math.min(Math.max((clock - 0.3) / 2, 0), 1);
+      dust?.draw({
+        unit: (MOTION.symbol / 2) * unit * rush * (0.7 + 0.3 * (1 - (1 - wake) ** 4)),
+        time: calm ? 0 : clock,
+        show: wake * Math.max(1 - out * 1.7, 0),
+      });
 
       if (gone < 0) return;
       if (calm) { canvas.style.opacity = String(1 - out); return; }
@@ -289,6 +251,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
+      dust?.dispose();
       removeEventListener("keydown", key);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", move);
@@ -298,6 +261,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
   return (
     <div ref={root} className={`dark ${styles.splash}`} data-fade={fade ? "" : undefined} data-leaving={leaving ? "" : undefined} onClick={() => leave.current()}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+      <canvas ref={dustRef} className={styles.canvas} aria-hidden="true" />
       <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={332} height={332} />
       <button type="button" className={buttonClass("secondary", styles.enter)}>
         <ButtonContent label={label} arrow />
