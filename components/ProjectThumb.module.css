@@ -216,11 +216,11 @@
 .key::after, .lastKey::after {
   content: "";
   position: absolute;
-  left: calc(100% + var(--u) * 3);
+  left: calc(100% + var(--u) * 2);
   top: 0;
-  width: calc(var(--u) * 3);
+  width: calc(var(--u) * 1.6);
   height: 100%;
-  border-radius: calc(var(--u) * 1.5);
+  border-radius: calc(var(--u) * 0.8);
   background: #1c1c1c;
   opacity: 0;
   animation: caret 130ms var(--at) step-end;

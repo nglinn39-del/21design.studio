@@ -178,10 +178,9 @@ const CONFETTI: Box[] = [
   [521, 230, 17.5, 15], [351, 234.5, 14.5, 11.5],
 ];
 
-/** Từng chữ cái trong ảnh chữ "Joie Talk" (rộng 823px): [dòng, mép trái, mép phải]. */
+/** Từng chữ cái trong ảnh chữ "Joie Talk" (rộng 823px): [mép trái, mép phải]. */
 const JOIE_LETTERS = [
-  [0, 0, 72], [0, 87, 203], [0, 216, 258], [0, 271, 380],
-  [1, 428, 542], [1, 543, 646], [1, 664, 702], [1, 723, 823],
+  [0, 72], [87, 203], [216, 258], [271, 380], [428, 542], [543, 646], [664, 702], [723, 823],
 ] as const;
 
 function JoieTalk() {
@@ -209,19 +208,16 @@ function JoieTalk() {
         <Piece src={`${dir}/ring.webp`} frame={[239.68, 131.72, 94.75, 94.75]} motion="nod" />
       </Group>
       <div className={styles.slogan}>
-        {JOIE_LETTERS.map(([line, from, to], i) => {
-          const [x, y] = line === 0 ? [385, 94] : [240, 157];
-          return (
-            <Piece
-              key={i}
-              src={`${dir}/title.webp`}
-              frame={[x, y, 823 * 0.34, 154 * 0.34]}
-              box={[x + from * 0.34, y, (to - from) * 0.34, 154 * 0.34]}
-              motion={i === JOIE_LETTERS.length - 1 ? "lastKey" : "key"}
-              vars={{ "--i": i }}
-            />
-          );
-        })}
+        {JOIE_LETTERS.map(([from, to], i) => (
+          <Piece
+            key={i}
+            src={`${dir}/title.webp`}
+            frame={[390, 128, 823 * 0.17, 154 * 0.17]}
+            box={[390 + from * 0.17, 128, (to - from) * 0.17, 154 * 0.17]}
+            motion={i === JOIE_LETTERS.length - 1 ? "lastKey" : "key"}
+            vars={{ "--i": i }}
+          />
+        ))}
       </div>
       <Group at={[124, 307]} motion="hero">
         <Piece src={`${dir}/cat-shadow.webp`} frame={[88.33, 297.67, 69, 16.67]} motion="shade" />
