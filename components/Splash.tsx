@@ -15,9 +15,8 @@ const MOTION = {
   rings: 11,
   /** Khoảng nghỉ giữa hai lần lặp, tính theo cỡ chữ. Ngôi sao nằm giữa khoảng này. */
   gap: 2.2,
-  /** Thời gian quay một vòng của vòng trong cùng; mỗi vòng ra ngoài chậm hơn một chút. */
+  /** Thời gian quay hết một vòng. Các vòng cùng tốc độ, xen kẽ ngược chiều nhau. */
   turn: 48,
-  slower: 1.09,
   symbol: 332,
   drift: 16,
   intro: 1.5,
@@ -153,7 +152,8 @@ export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () 
         const settle = 1 - (1 - p) ** 4;
         const alpha = Math.min(p * 2.5, 1) * Math.max(1 - i * 0.07, 0.4);
         if (!alpha) return;
-        const spin = calm ? 0 : (clock * 2 * Math.PI) / (MOTION.turn * MOTION.slower ** i) - (1 - settle) * 0.7;
+        const way = i % 2 ? 1 : -1; // Vòng trong cùng quay ngược chiều kim đồng hồ.
+        const spin = calm ? 0 : way * ((clock * 2 * Math.PI) / MOTION.turn - (1 - settle) * 0.7);
         const depth = (i + 1) / MOTION.rings;
         const scale = ratio * rush * (0.72 + 0.28 * settle);
         const cx = (width / 2 - pointer.x * MOTION.drift * depth) * ratio;
