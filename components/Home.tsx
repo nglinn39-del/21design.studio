@@ -73,7 +73,7 @@ export function Home({ initialLang }: { initialLang: Lang }) {
         <Footer t={t} />
         <BackToTop label={t.footer.top} />
       </div>
-      {!covered && <Cursor />}
+      <Cursor />
       {!covered && <Reveal />}
     </>
   );

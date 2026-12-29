@@ -1,4 +1,4 @@
-.cursor { position: fixed; top: 0; left: 0; z-index: 20; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.cursor { position: fixed; top: 0; left: 0; z-index: 40; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 .shape { position: absolute; top: -34px; left: -34.5px; transform: scale(calc(48 / 69)); transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1); }
 .eye { opacity: 0; transition: opacity 0.15s; }
 .lid { transform-origin: 35px 34px; }

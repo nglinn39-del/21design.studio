@@ -12,7 +12,7 @@ function modeFor(target: Element | null) {
   return target.closest(NATIVE) ? "native" : "dot";
 }
 
-/** Con trỏ của trang: con mắt trên card dự án, chấm xanh nhỏ ở chỗ còn lại. */
+/** Con trỏ của trang: con mắt trên card dự án, chấm xanh nhỏ ở chỗ còn lại và ở màn mở đầu. */
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
 

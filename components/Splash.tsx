@@ -12,7 +12,7 @@ const MOTION = {
   repeat: 6,
   firstRadius: 186,
   growth: 1.2,
-  rings: 11,
+  rings: 14,
   /** Khoảng nghỉ giữa hai lần lặp, tính theo cỡ chữ. Ngôi sao nằm giữa khoảng này. */
   gap: 2.2,
   /** Thời gian quay hết một vòng. Các vòng cùng tốc độ, xen kẽ ngược chiều nhau. */
@@ -155,7 +155,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
         if (!alpha || !ring.sprite.width || !ring.sprite.height) return;
         const way = i % 2 ? 1 : -1; // Vòng trong cùng quay ngược chiều kim đồng hồ.
         const spin = calm ? 0 : way * ((clock * 2 * Math.PI) / MOTION.turn - (1 - settle) * 0.7);
-        const depth = (i + 1) / MOTION.rings;
+        const depth = (i + 1) / rings.length;
         const scale = ratio * rush * (0.72 + 0.28 * settle);
         const cx = (width / 2 - pointer.x * MOTION.drift * depth) * ratio;
         const cy = (height / 2 - pointer.y * MOTION.drift * depth) * ratio;

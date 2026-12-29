@@ -6,7 +6,7 @@
 /* Cỡ biểu tượng quyết định cỡ của mọi vòng chữ (Splash.tsx đo từ đây). */
 .symbol { position: absolute; top: 50%; left: 50%; width: 197px; height: auto; translate: -50% -50%; opacity: 0; }
 @media (min-width: 768px) { .symbol { width: 266px; } }
-@media (min-width: 1280px) { .symbol { width: clamp(266px, 23.06vw, 481px); } }
+@media (min-width: 1280px) { .symbol { width: 280px; } }
 
 /* Vùng tối mềm phía sau nút để chữ xoay qua không tranh chỗ với nút. */
 .splash::before { content: ""; position: absolute; z-index: 1; right: calc(var(--edge) + 65px); bottom: calc(var(--edge) + 24px); width: 460px; height: 320px; translate: 50% 50%; background: radial-gradient(closest-side, var(--bg-canvas) 45%, transparent); transition: opacity 0.2s; }
