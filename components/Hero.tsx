@@ -1,20 +1,21 @@
 import type { Dictionary } from "@/content/dictionary";
-import { asset, links } from "@/lib/site";
+import { links } from "@/lib/site";
 import { Button } from "./Button";
+import { HeroGraphic } from "./HeroGraphic";
 import styles from "./Hero.module.css";
 
 export function Hero({ t }: { t: Dictionary }) {
   const { hero } = t;
   return (
     <section className={styles.hero}>
-      <img className={styles.graphic} src={asset("/images/hero-21.webp")} alt="" width={538} height={529} />
+      <HeroGraphic />
       <div className={`container ${styles.inner}`}>
         <h1 className="display">
           {hero.line1}
-          <span className="script" style={{ color: "var(--text-brand)" }}>{hero.script1}</span>
+          <span className={`script ${styles.write}`} style={{ color: "var(--text-brand)" }}>{hero.script1}</span>
           <br />
           {hero.line2}
-          <span className="script" style={{ color: "var(--text-brand-secondary)" }}>{hero.script2}</span>
+          <span className={`script ${styles.focus}`} style={{ color: "var(--text-brand-secondary)" }}>{hero.script2}</span>
         </h1>
         <div className={styles.details}>
           <dl className={styles.meta}>
