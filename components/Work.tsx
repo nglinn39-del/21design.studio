@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/content/dictionary";
-import { asset, links } from "@/lib/site";
+import { links } from "@/lib/site";
 import { Button } from "./Button";
+import { ProjectThumb } from "./ProjectThumb";
 import styles from "./Work.module.css";
 
 export function Work({ t }: { t: Dictionary }) {
@@ -14,7 +15,7 @@ export function Work({ t }: { t: Dictionary }) {
         <ul className={styles.grid}>
           {t.projects.map((project) => (
             <li key={project.id} className={styles.card} data-cursor-view>
-              <img src={asset(project.image)} alt={project.title} width={1120} height={814} loading="lazy" />
+              <ProjectThumb id={project.id} image={project.image} alt={project.title} />
               <div className={styles.meta}>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
