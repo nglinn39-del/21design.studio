@@ -3,11 +3,11 @@
 .main { display: grid; gap: 28px; }
 .logo { width: 243px; height: auto; }
 .columns { display: grid; gap: 28px; }
-.columns ul { display: grid; justify-items: start; gap: 16px; margin-top: 16px; font-size: 17px; line-height: 1.6; }
+.columns ul { display: grid; justify-items: start; gap: 16px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
 .item { display: inline-flex; align-items: center; gap: 16px; }
 .item svg { flex: none; color: var(--text-secondary); }
 .social svg { color: var(--text-muted); }
-.legal { padding-top: 32px; border-top: 1px solid var(--border-default); font-size: 15px; line-height: 1.6; text-align: center; color: var(--text-secondary); }
+.legal { padding-top: 32px; border-top: 1px solid var(--border-default); font-size: 16px; line-height: 1.6; text-align: center; color: var(--text-secondary); }
 
 @media (min-width: 768px) {
   .footer { padding-block: 32px 40px; }
@@ -15,17 +15,15 @@
   .main { gap: 40px; }
   .logo { width: 353px; }
   .columns { grid-template-columns: repeat(3, auto); justify-content: start; gap: 48px; }
-  .columns ul { font-size: 18px; }
   .item { gap: 12px; }
   .social .item { gap: 8px; }
-  .legal { font-size: 16px; text-align: left; }
+  .legal { text-align: left; }
 }
 @media (min-width: 1280px) {
   .footer { padding-block: 48px; }
   .card { gap: 48px; padding: 64px; }
   .main { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 54px; }
   .logo { width: 100%; max-width: 441px; }
-  .columns ul { font-size: 20px; }
 }
 @media (hover: hover) {
   .columns a[href]:hover { color: var(--text-brand-secondary); }
