@@ -13,11 +13,23 @@ import { Navigation } from "./Navigation";
 import { Process } from "./Process";
 import { Reveal } from "./Reveal";
 import { Services } from "./Services";
+import { Splash } from "./Splash";
 import { Work } from "./Work";
 
 export function Home({ initialLang }: { initialLang: Lang }) {
   const [lang, setLang] = useState(initialLang);
   const t = getDictionary(lang);
+  // Màn mở đầu: "cover" đang phủ kín, "opening" đang tan ra, "off" đã xong.
+  const [splash, setSplash] = useState<"cover" | "opening" | "off">("cover");
+  const covered = splash === "cover";
+
+  // Link trỏ thẳng tới một phần của trang thì vào luôn, không qua màn mở đầu.
+  useEffect(() => { if (window.location.hash) setSplash("off"); }, []);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = covered ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [covered]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -32,19 +44,23 @@ export function Home({ initialLang }: { initialLang: Lang }) {
 
   return (
     <>
-      <Navigation t={t} onLangChange={changeLang} />
-      <main id="top">
-        <Hero t={t} />
-        <Work t={t} />
-        <Services t={t} />
-        <Process t={t} />
-        <Cta t={t} />
-        <Inquiry t={t} />
-      </main>
-      <Footer t={t} />
-      <BackToTop label={t.footer.top} />
-      <Cursor />
-      <Reveal />
+      {splash !== "off" && <Splash label={t.splash} onEnter={() => setSplash("opening")} onDone={() => setSplash("off")} />}
+      <div inert={covered}>
+        <Navigation t={t} onLangChange={changeLang} />
+        <main id="top">
+          {/* Đổi key để hero diễn lại phần mở màn đúng lúc màn mở đầu tan ra. */}
+          <Hero key={covered ? "waiting" : "live"} t={t} />
+          <Work t={t} />
+          <Services t={t} />
+          <Process t={t} />
+          <Cta t={t} />
+          <Inquiry t={t} />
+        </main>
+        <Footer t={t} />
+        <BackToTop label={t.footer.top} />
+      </div>
+      {!covered && <Cursor />}
+      {!covered && <Reveal />}
     </>
   );
 }
