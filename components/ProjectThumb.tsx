@@ -181,16 +181,14 @@ const CONFETTI: Box[] = [
 function JoieTalk() {
   const dir = "/images/work/joie-talk";
   const cheer: Box = [394.75, 181.5, 100, 100];
+  const cat: Box = [50, 171, 150, 150];
   return (
     <>
       <div className={styles.yellow} />
-      <Group at={[186, 407]} motion="fan" vars={{ "--hide": 128, "--x": -4, "--r": -9 }}>
+      <Group at={[124, 242]} motion="part" vars={{ "--x": -98, "--y": 30, "--r": -11 }}>
         <Piece src={`${dir}/splash.webp`} frame={[16, 77, 217.5, 330]} />
-        <Piece src={`${dir}/wave.webp`} frame={[50, 171, 150, 150]} motion="hop" at="50% 92%" />
-        <Piece src={`${dir}/ray-1.webp`} frame={[67.98, 226.75, 9, 10.33]} motion="blink" />
-        <Piece src={`${dir}/ray-2.webp`} frame={[161.02, 298.55, 6.67, 5.33]} motion="blink" />
       </Group>
-      <Group at={[388, 407]} motion="fan" vars={{ "--hide": -128, "--x": 4, "--r": 9 }}>
+      <Group at={[445, 242]} motion="part" vars={{ "--x": 98, "--y": 30, "--r": 11 }}>
         <Piece src={`${dir}/pairing.webp`} frame={[336, 77, 217.5, 330]} />
         <div className={styles.confetti}>
           {CONFETTI.map((box, i) => (
@@ -200,9 +198,19 @@ function JoieTalk() {
         <Piece src={`${dir}/cheer.webp`} frame={cheer} motion="hop" at="50% 92%" vars={{ "--i": 0.5 }} />
         <Piece src={`${dir}/badge.webp`} frame={cheer} box={[462, 248, 29, 29]} motion="beat" vars={{ "--s": 0.22 }} />
       </Group>
-      <Group at={[287, 407]} motion="punch">
+      <Group at={[287, 407]} motion="part" vars={{ "--x": -7, "--y": 236, "--r": 0 }}>
         <Piece src={`${dir}/home.webp`} frame={[165.2, 40.92, 243.67, 366.33]} />
         <Piece src={`${dir}/ring.webp`} frame={[239.68, 131.72, 94.75, 94.75]} motion="nod" />
+      </Group>
+      <Group at={[124, 307]} motion="hero">
+        <Piece src={`${dir}/cat-shadow.webp`} frame={[88.33, 297.67, 69, 16.67]} motion="shade" />
+        <Group at={[124, 307]} motion="leap">
+          <Piece src={`${dir}/cat.webp`} frame={cat} />
+          <Piece src={`${dir}/cat-eye.webp`} frame={cat} motion="wink" />
+          <Piece src={`${dir}/cat-arm.webp`} frame={cat} motion="thumbUp" at="32.33% 55.56%" />
+          <Piece src={`${dir}/ray-1.webp`} frame={[67.98, 226.75, 9, 10.33]} motion="blink" />
+          <Piece src={`${dir}/ray-2.webp`} frame={[161.02, 298.55, 6.67, 5.33]} motion="blink" />
+        </Group>
       </Group>
     </>
   );
