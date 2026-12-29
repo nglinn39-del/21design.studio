@@ -91,6 +91,8 @@ body { margin: 0; background: var(--bg-surface); color: var(--text-primary); fon
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
+a:not([href]) { cursor: default; }
+html:is([data-cursor="view"], [data-cursor="dot"]) * { cursor: none; }
 button, input, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 img, svg { display: block; }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getDictionary, type Lang } from "@/content/dictionary";
 import { isPreview } from "@/lib/site";
 import { Cta } from "./Cta";
+import { Cursor } from "./Cursor";
 import { Footer } from "./Footer";
 import { Hero } from "./Hero";
 import { Inquiry } from "./Inquiry";
@@ -39,6 +40,7 @@ export function Home({ initialLang }: { initialLang: Lang }) {
         <Inquiry t={t} />
       </main>
       <Footer t={t} />
+      <Cursor />
     </>
   );
 }

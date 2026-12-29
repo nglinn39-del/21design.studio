@@ -3,10 +3,7 @@
 .all { font-size: 16px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .card { display: grid; align-content: start; gap: 12px; }
-.media { position: relative; }
-.media:hover { z-index: 1; }
-.media img:not(.cursor) { width: 100%; height: auto; aspect-ratio: 560 / 407; }
-.cursor { position: absolute; z-index: 1; top: 0; left: 0; width: 69px; height: 68px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.card img { width: 100%; height: auto; aspect-ratio: 560 / 407; }
 .meta { display: grid; gap: 8px; }
 .meta h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
 .meta p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
@@ -23,8 +20,4 @@
 }
 @media (min-width: 1280px) {
   .panel { gap: 64px; padding: 128px 64px; }
-}
-@media (hover: hover) {
-  .media:hover { cursor: none; }
-  .media:hover .cursor { opacity: 1; }
 }

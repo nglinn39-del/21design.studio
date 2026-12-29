@@ -1,0 +1,18 @@
+.cursor { position: fixed; top: 0; left: 0; z-index: 20; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.shape { position: absolute; top: -34px; left: -34.5px; transform: scale(0.3333); transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1); }
+.eye { opacity: 0; transition: opacity 0.15s; }
+.lid { transform-origin: 35px 34px; }
+
+:global(html[data-cursor="dot"]) .cursor, :global(html[data-cursor="view"]) .cursor { opacity: 1; }
+:global(html[data-cursor="view"]) .shape { transform: none; }
+:global(html[data-cursor="view"]) .eye { opacity: 1; }
+:global(html[data-cursor="view"]) .lid { animation: blink 2s ease-in-out infinite; }
+
+/* Mỗi 2 giây chớp một lần, mắt nhắm rồi mở trong khoảng 0,3 giây. */
+@keyframes blink {
+  0%, 85%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(0.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-cursor="view"]) .lid { animation: none; }
+}
