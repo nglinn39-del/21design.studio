@@ -56,18 +56,18 @@ const PLATE: Box = [-0.7, -0.7, 561.4, 408.4];
 
 function Crm() {
   const dir = "/images/work/crm";
-  const title: Box = [27, 207, 175, 126.5];
+  const title: Box = [27.29, 207.16, 175, 126.5];
   return (
     <>
       <Piece src={`${dir}/bg.webp`} frame={PLATE} motion="camera" />
-      <Piece src={`${dir}/ribbon.webp`} frame={[182.67, 14.67, 323.33, 319.33]} motion="spin" />
+      <Piece src={`${dir}/ribbon.webp`} frame={[182.82, 14.87, 323.2, 319.2]} motion="spin" />
       <Piece src={`${dir}/title.webp`} frame={title} />
       <Piece src={`${dir}/accent.webp`} frame={title} box={[46, 231, 25, 18]} motion="snap" />
-      <Group at={[305, 190]} motion="fly" vars={{ "--ox": -120, "--oy": 460, "--or": -40, "--ix": -330, "--iy": 330, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
-        <Piece src={`${dir}/phone-1.webp`} frame={[236.5, 28.5, 136.5, 323.5]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
+      <Group at={[305, 190]} motion="fly" vars={{ "--ix": -330, "--iy": 330, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
+        <Piece src={`${dir}/phone-1.webp`} frame={[236.85, 28.64, 136.33, 323.33]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
       </Group>
-      <Group at={[454, 239]} motion="fly" vars={{ "--ox": 120, "--oy": -460, "--or": 40, "--ix": 330, "--iy": -330, "--ir": 75, "--iry": -60, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
-        <Piece src={`${dir}/phone-2.webp`} frame={[385.5, 77, 136, 323.5]} motion="sway" vars={{ "--y": 7, "--time": "3.6s" }} />
+      <Group at={[454, 239]} motion="fly" vars={{ "--ix": 330, "--iy": -330, "--ir": 75, "--iry": -60, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
+        <Piece src={`${dir}/phone-2.webp`} frame={[385.92, 77.29, 136, 323.33]} motion="sway" vars={{ "--y": 7, "--time": "3.6s" }} />
       </Group>
     </>
   );
@@ -100,19 +100,19 @@ function ViettelPost() {
       <Piece src={`${dir}/logo.webp`} frame={[112, 53, 336, 49]} motion="logo" />
       <Group at={[280, 373]} motion="laptop">
       <Group at={[280, 361.2]} motion="lid">
-        <Piece src={`${dir}/lid.webp`} frame={[65, 115.5, 430, 291.5]} />
+        <Piece src={`${dir}/lid.webp`} frame={[65, 115, 430, 292]} />
         {CHARTS.map(({ width, bars }, chart) => bars.map(([x, y, h], i) => (
           <Piece
             key={`${chart}-${i}`}
-            src={chart === 2 ? `${dir}/bars.webp` : "/images/viettel-post.webp"}
-            frame={chart === 2 ? [210, 295, 148, 40] : FULL}
+            src={`${dir}/bars.webp`}
+            frame={[210, 234, 148, 101]}
             box={[x, y, width, h]}
             motion="grow"
             at="50% 100%"
             vars={{ "--i": (i / bars.length).toFixed(3) }}
           />
         )))}
-        <Piece src={`${dir}/lid.webp`} frame={[65, 115.5, 430, 291.5]} box={[289.5, 294.5, 30, 11.7]} />
+        <Piece src={`${dir}/lid.webp`} frame={[65, 115, 430, 292]} box={[289.5, 294.5, 30, 11.7]} />
       </Group>
       <Piece src={`${dir}/base.webp`} frame={[39, 128.1, 482, 278.9]} />
       </Group>
@@ -149,7 +149,7 @@ function Leadly() {
 
 function Aura() {
   const dir = "/images/work/aura";
-  const title: Box = [32, 215, 220, 114];
+  const title: Box = [32, 215.25, 220, 113.75];
   return (
     <>
       <Piece src={`${dir}/bg.webp`} frame={PLATE} motion="camera" />
@@ -159,11 +159,11 @@ function Aura() {
       <Piece src={`${dir}/title.webp`} frame={title} box={[32, 256, 220, 73.4]} />
       <Piece src={`${dir}/title.webp`} frame={title} box={[74, 215.4, 178, 40.6]} />
       <Piece src={`${dir}/title.webp`} frame={title} box={[32, 215.4, 42, 40.6]} motion="beat" vars={{ "--s": 0.3 }} />
-      <Group at={[335, 230]} motion="fly" vars={{ "--oy": -430, "--iy": -430, "--ir": 25, "--irx": 60, "--is": 1.5, "--x": -20, "--y": 4, "--r": -7, "--s": 0.08 }}>
-        <Piece src={`${dir}/phone-back.webp`} frame={[251.5, 31, 167.5, 345.5]} motion="beat" at="50% 100%" vars={{ "--s": 0.035 }} />
+      <Group at={[335, 230]} motion="fly" vars={{ "--iy": -430, "--ir": 25, "--irx": 60, "--is": 1.5, "--x": -20, "--y": 4, "--r": -7, "--s": 0.08 }}>
+        <Piece src={`${dir}/phone-back.webp`} frame={[251.67, 31, 167.33, 345.67]} motion="beat" at="50% 100%" vars={{ "--s": 0.035 }} />
       </Group>
-      <Group at={[450, 407]} motion="rise" vars={{ "--oy": 370, "--iy": 370, "--x": 4, "--s": 0.14, "--wait": "0.15s" }}>
-        <Piece src={`${dir}/phone-front.webp`} frame={[363.5, 82, 172.5, 325]} motion="beat" at="50% 100%" vars={{ "--s": 0.045 }} />
+      <Group at={[450, 407]} motion="rise" vars={{ "--iy": 370, "--x": 4, "--s": 0.14, "--wait": "0.15s" }}>
+        <Piece src={`${dir}/phone-front.webp`} frame={[363.67, 82, 172.33, 325]} motion="beat" at="50% 100%" vars={{ "--s": 0.045 }} />
         <Piece src={`${dir}/star-1.webp`} frame={[506, 70, 19.27, 24.97]} motion="twinkle" vars={{ "--i": 0, "--r": 60 }} />
       </Group>
     </>
@@ -201,8 +201,8 @@ function JoieTalk() {
         <Piece src={`${dir}/badge.webp`} frame={cheer} box={[462, 248, 29, 29]} motion="beat" vars={{ "--s": 0.22 }} />
       </Group>
       <Group at={[287, 407]} motion="punch">
-        <Piece src={`${dir}/home.webp`} frame={[165.2, 40.92, 244, 366.5]} />
-        <Piece src={`${dir}/ring.webp`} frame={[239.68, 131.72, 95, 95]} motion="nod" />
+        <Piece src={`${dir}/home.webp`} frame={[165.2, 40.92, 243.67, 366.33]} />
+        <Piece src={`${dir}/ring.webp`} frame={[239.68, 131.72, 94.75, 94.75]} motion="nod" />
       </Group>
     </>
   );
@@ -210,15 +210,15 @@ function JoieTalk() {
 
 function Finance() {
   const dir = "/images/work/finance-investment";
-  const data: Box = [107.54, 213.77, 150, 88];
+  const data: Box = [108, 214, 150, 88];
   return (
     <>
       <Piece src={`${dir}/bg.webp`} frame={PLATE} motion="camera" />
       <Group at={[377, 407]} motion="late">
-        <Piece src={`${dir}/login.webp`} frame={[257.35, 57.87, 240, 349.5]} motion="sway" vars={{ "--y": 6, "--time": "4s" }} />
+        <Piece src={`${dir}/login.webp`} frame={[257, 57, 240, 350]} motion="sway" vars={{ "--y": 6, "--time": "4s" }} />
       </Group>
       <Group at={[187, 407]} motion="focus">
-        <Piece src={`${dir}/home-empty.webp`} frame={[61.04, 12.77, 252, 394.5]} />
+        <Piece src={`${dir}/home-empty.webp`} frame={[60, 12, 254, 395]} />
         <Piece src={`${dir}/home-data.webp`} frame={data} box={[111.5, 215.8, 67.4, 5.4]} motion="fill" />
         <Piece src={`${dir}/home-data.webp`} frame={data} box={[195, 215.8, 67, 5.4]} motion="fill" />
         {([[119.6, 0.5], [170.9, 0.583], [222.2, 0.725]] as const).map(([x, share]) => (
