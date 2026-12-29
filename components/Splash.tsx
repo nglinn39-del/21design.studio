@@ -18,7 +18,7 @@ const MOTION = {
   /** Thời gian quay một vòng của vòng trong cùng; mỗi vòng ra ngoài chậm hơn một chút. */
   turn: 48,
   slower: 1.09,
-  symbol: 290,
+  symbol: 332,
   drift: 16,
   intro: 1.5,
   exit: 1.15,
@@ -233,7 +233,7 @@ export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () 
   return (
     <div ref={root} className={`dark ${styles.splash}`} data-leaving={leaving ? "" : undefined} onClick={() => leave.current()}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-      <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={290} height={290} />
+      <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={332} height={332} />
       <button type="button" className={buttonClass("secondary", styles.enter)}>
         <ButtonContent label={label} arrow />
       </button>
