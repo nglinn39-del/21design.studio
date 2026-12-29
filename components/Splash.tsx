@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/site";
 import { buttonClass } from "./Button";
 import { ButtonContent } from "./ButtonContent";
+import { RunningLine } from "./RunningLine";
 import styles from "./Splash.module.css";
 
 /** Thông số chỉnh nhanh. Độ dài tính theo khung rộng 1440, thời gian tính bằng giây. */
@@ -236,6 +237,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
       <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={332} height={332} />
       <button type="button" className={buttonClass("secondary", styles.enter)}>
+        <RunningLine />
         <ButtonContent label={label} arrow />
       </button>
       <noscript><style>{`.${styles.splash}{display:none!important}`}</style></noscript>
