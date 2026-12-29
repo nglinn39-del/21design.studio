@@ -19,7 +19,7 @@ const ui = {
       title: "21design.studio — Studio thiết kế sản phẩm số",
       description: "21design là studio thiết kế sản phẩm số và trải nghiệm giao diện cho doanh nghiệp đề cao chất lượng và bản sắc riêng.",
     },
-    splash: "Bấm để bắt đầu",
+    splash: "Bắt đầu",
     nav: { top: "Home", work: "Dự án", studio: "Studio", start: "Bắt đầu dự án", openMenu: "Mở menu", closeMenu: "Đóng menu", language: "Ngôn ngữ", home: "21design.studio, về màn mở đầu" },
     hero: {
       line1: "Thiết kế ", script1: "tận tâm", line2: "cho doanh nghiệp có ", script2: "tầm nhìn lớn.",
@@ -51,7 +51,7 @@ const ui = {
       title: "21design.studio — Digital product design studio",
       description: "21design is a digital product and interface design studio for teams that care about quality and identity.",
     },
-    splash: "Tap to start",
+    splash: "Start",
     nav: { top: "Home", work: "Work", studio: "Studio", start: "Start a project", openMenu: "Open menu", closeMenu: "Close menu", language: "Language", home: "21design.studio, back to the opening screen" },
     hero: {
       line1: "We design ", script1: "with care", line2: "for companies with ", script2: "big vision.",
