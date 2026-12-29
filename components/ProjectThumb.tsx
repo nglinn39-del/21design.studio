@@ -65,11 +65,11 @@ function Crm() {
         <Piece src={`${dir}/title.webp`} frame={title} />
         <Piece src={`${dir}/accent.webp`} frame={title} box={[46, 231, 25, 18]} motion="snap" />
       </Group>
-      <Group at={[400, 215]} motion="zoom" vars={{ "--end": 0.04 }}>
-        <Group at={[305, 190]} motion="fly" vars={{ "--ix": -85, "--iy": 85, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
+      <Group at={[395, 215]} motion="zoom" vars={{ "--peak": 0.3 }}>
+        <Group at={[305, 190]} motion="fly" vars={{ "--ix": -20, "--iy": 16, "--ir": -14, "--x": -8, "--y": -2, "--r": -5 }}>
           <Piece src={`${dir}/phone-1.webp`} frame={[236.85, 28.64, 136.33, 323.33]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
         </Group>
-        <Group at={[454, 239]} motion="fly" vars={{ "--ix": 85, "--iy": -85, "--ir": 32, "--iry": -24, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
+        <Group at={[454, 239]} motion="fly" vars={{ "--ix": 16, "--iy": -16, "--ir": 8, "--x": 6, "--y": -14, "--r": 5, "--wait": "0.12s" }}>
           <Piece src={`${dir}/phone-2.webp`} frame={[385.92, 77.29, 136, 323.33]} motion="sway" vars={{ "--y": 7, "--time": "3.6s" }} />
         </Group>
       </Group>
@@ -140,7 +140,7 @@ function Leadly() {
         [417, 132, 18, 18], [42.5, 227, 16, 16], [92, 194, 16, 16], [63, 120.5, 14, 14],
       ] as Box[]).map(star)}
       <Piece src={`${dir}/stars.webp`} frame={stars} box={[472, 250.5, 32, 32]} motion="orbit" />
-      <Group at={[280, 160]} motion="zoom" vars={{ "--end": 0.04 }}>
+      <Group at={[280, 190]} motion="zoom" vars={{ "--peak": 0.3 }}>
         <Group at={[280, 203]} motion="warp">
           <Piece src={`${dir}/phone.webp`} frame={[195, 25, 170.81, 356]} />
           <Piece src={`${dir}/mascot.webp`} frame={[235.57, 92.86, 90.18, 76.14]} motion="popout" at="50% 70%" />
@@ -167,11 +167,11 @@ function Aura() {
         <Piece src={`${dir}/title.webp`} frame={title} box={[74, 215.4, 178, 40.6]} />
         <Piece src={`${dir}/title.webp`} frame={title} box={[32, 215.4, 42, 40.6]} motion="beat" vars={{ "--s": 0.3 }} />
       </Group>
-      <Group at={[395, 407]} motion="zoom" vars={{ "--end": 0.04 }}>
-        <Group at={[335, 230]} motion="rise" vars={{ "--iy": -220, "--ir": 6, "--x": -20, "--y": 4, "--r": -7, "--s": 0.08 }}>
+      <Group at={[400, 300]} motion="zoom" vars={{ "--peak": 0.25, "--end": 0.06 }}>
+        <Group at={[335, 230]} motion="rise" vars={{ "--iy": -40, "--ir": 3, "--y": 4, "--r": -4 }}>
           <Piece src={`${dir}/phone-back.webp`} frame={[251.67, 31, 167.33, 345.67]} motion="beat" at="50% 100%" vars={{ "--s": 0.035 }} />
         </Group>
-        <Group at={[450, 407]} motion="rise" vars={{ "--iy": 370, "--x": 4, "--s": 0.14, "--wait": "0.15s" }}>
+        <Group at={[450, 407]} motion="rise" vars={{ "--iy": 50, "--x": 4, "--wait": "0.15s" }}>
           <Piece src={`${dir}/phone-front.webp`} frame={[363.67, 82, 172.33, 325]} motion="beat" at="50% 100%" vars={{ "--s": 0.045 }} />
           <Piece src={`${dir}/star-1.webp`} frame={[506, 70, 19.27, 24.97]} motion="twinkle" vars={{ "--i": 0, "--r": 60 }} />
         </Group>

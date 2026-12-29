@@ -36,13 +36,13 @@
 .camera { animation: camera 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes camera { from { transform: scale(1); } to { transform: scale(calc(1 + var(--m) * 0.16)); } }
 
-/* Lùi ra xa (i*) rồi lao trở vào, dừng ở dáng phóng to nhẹ. */
-.fly, .rise { animation: fly 2s var(--wait, 0s) both; --ease: cubic-bezier(0.18, 1.3, 0.36, 1); }
+/* Tách nhẹ lấy đà (i*) rồi khép vào vị trí mới. Không co giãn ở đây: to nhỏ chỉ do .zoom lo. */
+.fly, .rise { animation: fly 2s var(--wait, 0s) both; --ease: cubic-bezier(0.18, 1.2, 0.36, 1); }
 .rise { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes fly {
-  0% { transform: perspective(calc(var(--u) * 900)) translate(0, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
-  28% { transform: perspective(calc(var(--u) * 900)) translate(calc(var(--m) * var(--u) * var(--ix, 0)), calc(var(--m) * var(--u) * var(--iy, 0))) rotateX(calc(var(--m) * var(--irx, 0) * 1deg)) rotateY(calc(var(--m) * var(--iry, 0) * 1deg)) rotate(calc(var(--m) * var(--ir, 0) * 1deg)) scale(calc(1 + var(--m) * (var(--is, 1) - 1))); animation-timing-function: var(--ease); }
-  85%, 100% { transform: perspective(calc(var(--u) * 900)) translate(calc(var(--m) * var(--u) * var(--x, 0)), calc(var(--m) * var(--u) * var(--y, 0))) rotateX(0deg) rotateY(0deg) rotate(calc(var(--m) * var(--r, 0) * 1deg)) scale(calc(1 + var(--m) * var(--s, 0))); }
+  0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-in-out; }
+  24% { transform: translate(calc(var(--m) * var(--u) * var(--ix, 0)), calc(var(--m) * var(--u) * var(--iy, 0))) rotate(calc(var(--m) * var(--ir, 0) * 1deg)); animation-timing-function: var(--ease); }
+  85%, 100% { transform: translate(calc(var(--m) * var(--u) * var(--x, 0)), calc(var(--m) * var(--u) * var(--y, 0))) rotate(calc(var(--m) * var(--r, 0) * 1deg)); }
 }
 
 /* Trôi nhẹ qua lại */
@@ -74,19 +74,19 @@
   30% { transform: perspective(calc(var(--u) * 900)) rotateX(calc(var(--m) * -110deg)); animation-timing-function: cubic-bezier(0.2, 1.15, 0.4, 1); }
   85%, 100% { transform: perspective(calc(var(--u) * 900)) rotateX(0deg); }
 }
-/* Cú zoom chung: chủ thể lùi nhẹ, tiến sát lại rồi lùi ra. --end là độ to giữ lại sau cùng. */
+/* Cú zoom chung: chủ thể lùi nhẹ, tiến sát lại rồi lùi ra. --peak là độ to lúc sát nhất, --end là độ to giữ lại sau cùng. */
 .zoom { animation: zoom 3.6s both; }
 @keyframes zoom {
   0% { transform: scale(1); animation-timing-function: ease-in-out; }
   12% { transform: scale(calc(1 - var(--m) * 0.18)); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
-  42%, 62% { transform: scale(calc(1 + var(--m) * 0.75)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  42%, 62% { transform: scale(calc(1 + var(--a) * var(--peak, 0.375))); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
   90%, 100% { transform: scale(calc(1 + var(--a) * var(--end, 0.09))); }
 }
-/* Chữ bên trái (CRM, Aura) nhường chỗ lúc chủ thể tiến sát, rồi trở lại */
+/* Chữ bên trái (CRM, Aura) nhích sang nhường chỗ lúc chủ thể tiến sát, rồi trở lại */
 .aside { animation: aside 3.6s both; }
 @keyframes aside {
   0%, 12% { transform: translateX(0); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
-  42%, 62% { transform: translateX(calc(var(--a) * var(--u) * -260)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  42%, 62% { transform: translateX(calc(var(--a) * var(--u) * -20)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
   90%, 100% { transform: translateX(0); }
 }
 .logo { animation: logo 3.6s both; }
@@ -121,12 +121,12 @@
   animation: progress 5s linear infinite;
 }
 @keyframes progress { from { --p: 0; } to { --p: 1; } }
-/* Điện thoại lùi ra xa rồi bay tới gần */
+/* Điện thoại nghiêng nhẹ rồi đứng thẳng lại */
 .warp { animation: warp 2s both; }
 @keyframes warp {
-  0% { transform: scale(1) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); }
-  28% { transform: scale(calc(1 - var(--m) * 0.8)) rotate(calc(var(--m) * -60deg)); animation-timing-function: cubic-bezier(0.18, 1.2, 0.36, 1); }
-  85%, 100% { transform: scale(calc(1 + var(--m) * 0.12)) rotate(0deg); }
+  0% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  24% { transform: rotate(calc(var(--m) * -14deg)); animation-timing-function: cubic-bezier(0.18, 1.2, 0.36, 1); }
+  85%, 100% { transform: rotate(0deg); }
 }
 /* Robot nhảy vọt ra khỏi màn hình */
 .popout { animation: popout 3s 1s infinite both; }
