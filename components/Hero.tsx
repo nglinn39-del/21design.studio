@@ -19,9 +19,9 @@ export function Hero({ t }: { t: Dictionary }) {
         </h1>
         <div className={styles.details}>
           <dl className={styles.meta}>
-            <div><dt className="caption">{hero.since}</dt><dd>2026</dd></div>
-            <div><dt className="caption">{hero.basedIn}</dt><dd>{hero.place}</dd></div>
-            <div><dt className="caption">{hero.focus}</dt><dd>{hero.focusValue}</dd></div>
+            {hero.facts.map(([label, value]) => (
+              <div key={label}><dt className="caption">{label}</dt><dd>{value}</dd></div>
+            ))}
           </dl>
           <div className={styles.intro}>
             <p className="lead">{hero.intro}</p>

@@ -4,14 +4,14 @@
       "label": "Quy trình làm việc",
       "headline": {
         "primary": "Năm bước,",
-        "secondary": "không bất ngờ."
+        "secondary": "rõ việc, rõ kết quả."
       }
     },
     "en": {
       "label": "Our work process",
       "headline": {
         "primary": "Five steps,",
-        "secondary": "no surprises."
+        "secondary": "clear results at each one."
       }
     }
   },
@@ -30,24 +30,24 @@
       "id": "listen",
       "number": "01",
       "vi": {
-        "title": "Lắng nghe",
-        "description": "Hiểu mục tiêu kinh doanh, người dùng và giới hạn của dự án trước khi bắt tay vào thiết kế."
+        "title": "Tìm hiểu",
+        "description": "Trao đổi về mục tiêu kinh doanh, người dùng, ngân sách và thời gian của dự án."
       },
       "en": {
-        "title": "Listen",
-        "description": "We learn your business goals, your users and the project’s constraints before any design starts."
+        "title": "Discover",
+        "description": "We discuss your business goals, users, budget and timeline."
       }
     },
     {
       "id": "define",
       "number": "02",
       "vi": {
-        "title": "Định hướng",
-        "description": "Research, vẽ user flow và wireframe để chốt phạm vi rõ ràng ngay từ đầu."
+        "title": "Chốt phạm vi",
+        "description": "Bạn nhận user flow và wireframe để thống nhất việc cần làm trước khi thiết kế."
       },
       "en": {
-        "title": "Define",
-        "description": "Research, user flows and wireframes to lock a clear scope from day one."
+        "title": "Scope",
+        "description": "You get user flows and wireframes, so we agree on the work before design starts."
       }
     },
     {
@@ -55,11 +55,11 @@
       "number": "03",
       "vi": {
         "title": "Thiết kế",
-        "description": "Thiết kế UI hi-fi và prototype, chỉnh sửa theo từng vòng góp ý của bạn."
+        "description": "Bạn nhận giao diện hoàn chỉnh và prototype bấm được, chỉnh theo từng vòng góp ý."
       },
       "en": {
         "title": "Design",
-        "description": "Hi-fi UI and prototypes, refined round by round with your feedback."
+        "description": "You get final UI and a clickable prototype, refined through rounds of feedback."
       }
     },
     {
@@ -67,19 +67,19 @@
       "number": "04",
       "vi": {
         "title": "Bàn giao",
-        "description": "File Figma chuẩn component, kèm spec và hỗ trợ dev trong lúc dựng."
+        "description": "Bạn nhận file Figma chuẩn component kèm spec. Chúng mình hỗ trợ dev trong lúc dựng."
       },
       "en": {
         "title": "Handoff",
-        "description": "Component-ready Figma files with specs, plus support while your developers build."
+        "description": "You get component-ready Figma files with specs. We support your developers during the build."
       }
     },
     {
       "id": "support",
       "number": "05",
       "vi": {
-        "title": "Đồng hành",
-        "description": "Kiểm tra bản build trước khi ra mắt và tiếp tục tối ưu sau đó."
+        "title": "Hỗ trợ",
+        "description": "Chúng mình kiểm tra bản build trước khi ra mắt và tiếp tục tối ưu sau đó."
       },
       "en": {
         "title": "Support",

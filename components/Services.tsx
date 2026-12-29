@@ -16,7 +16,7 @@ export function Services({ t }: { t: Dictionary }) {
       <div className={styles.intro}>
         <p className={styles.label}>{services.label}</p>
         <h2 className="h2" data-reveal="title">
-          {services.heading.main} <span className="script" style={{ color: "var(--text-brand)" }}>{services.heading.script}</span>
+          {services.heading.main} <span className="script" style={{ color: "var(--text-brand)", whiteSpace: "nowrap" }}>{services.heading.script}</span>
         </h2>
         <p className={`lead ${styles.text}`} data-reveal="rise">{services.intro}</p>
         <Button href={links.process} variant="secondary" arrow>{services.cta}</Button>

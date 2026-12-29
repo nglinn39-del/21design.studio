@@ -4,26 +4,26 @@
       "label": "Dịch vụ",
       "heading": {
         "home": {
-          "main": "Một phần của nhóm,",
-          "script": "không chỉ là đối tác."
+          "main": "Dịch vụ thiết kế,",
+          "script": "chọn đúng việc cần."
         },
         "studio": {
           "main": "Những việc chúng mình",
           "script": "làm tốt nhất."
         }
       },
-      "intro": "Làm việc ngay trong kênh chat và file của bạn, cập nhật hằng tuần và tiếp tục đồng hành sau ngày ra mắt. Dự án nhỏ hay dài hạn đều có gói phù hợp.",
+      "intro": "Thuê một hạng mục hoặc trọn gói từ nghiên cứu đến bàn giao. Chúng mình làm ngay trong kênh chat và file của bạn, cập nhật tiến độ hằng tuần.",
       "cta": "Xem quy trình"
     },
     "en": {
       "label": "Services",
       "heading": {
         "home": {
-          "main": "Part of your team,",
-          "script": "not just a vendor."
+          "main": "Design services,",
+          "script": "pick what you need."
         }
       },
-      "intro": "We work right inside your chat and files, share weekly updates and stay with the product after launch. Small project or long-term, there is a plan that fits.",
+      "intro": "Hire us for one piece of work or the full package, from research to handoff. We work inside your chat and files, with progress updates every week.",
       "cta": "How we work"
     }
   },
@@ -40,7 +40,7 @@
       "number": "01",
       "vi": {
         "title": "Nghiên cứu người dùng & UX audit",
-        "description": "Tìm ra chỗ người dùng đang vướng trước khi vẽ thêm màn mới. Hợp với sản phẩm đang chạy cần tăng chuyển đổi hoặc giảm phàn nàn.",
+        "description": "Tìm ra chỗ người dùng bị vướng và danh sách việc cần sửa trước. Hợp với sản phẩm đang chạy nhưng khách bỏ dở hoặc phàn nàn nhiều.",
         "tags": [
           "UX research",
           "Phỏng vấn người dùng",
@@ -50,7 +50,7 @@
       },
       "en": {
         "title": "User research & UX audit",
-        "description": "Find where users get stuck before designing another screen. A good fit for live products that need more conversions or fewer complaints.",
+        "description": "Find where users get stuck and what to fix first. For live products where customers drop off or complain.",
         "tags": [
           "UX research",
           "User interviews",
@@ -64,7 +64,7 @@
       "number": "02",
       "vi": {
         "title": "Thiết kế app di động",
-        "description": "UX/UI trọn vẹn cho app iOS và Android, từ luồng người dùng đến giao diện hoàn chỉnh.",
+        "description": "Thiết kế trọn vẹn app iOS và Android, từ luồng sử dụng đến giao diện hoàn chỉnh. Hợp khi bạn làm app mới hoặc muốn làm lại app cũ.",
         "tags": [
           "User flow",
           "Wireframe",
@@ -74,7 +74,7 @@
       },
       "en": {
         "title": "Mobile app design",
-        "description": "End-to-end UX/UI for iOS and Android apps, from user flows to polished screens.",
+        "description": "Full design for iOS and Android apps, from user flows to final screens. For new apps or a redesign of an existing one.",
         "tags": [
           "User flow",
           "Wireframe",
@@ -88,7 +88,7 @@
       "number": "03",
       "vi": {
         "title": "Website & landing page",
-        "description": "Website giới thiệu và landing page rõ thông điệp, đọc tốt trên mọi màn hình và sẵn sàng chạy quảng cáo.",
+        "description": "Trang web nói rõ bạn bán gì, bán cho ai và khách cần làm gì tiếp theo. Đọc tốt trên mọi màn hình, dùng được ngay cho quảng cáo.",
         "tags": [
           "Website",
           "Landing page",
@@ -98,7 +98,7 @@
       },
       "en": {
         "title": "Website & landing page",
-        "description": "Websites and landing pages with a clear message, easy to read on any screen and ready for ad campaigns.",
+        "description": "Pages that make clear what you sell, who it is for and what to do next. Easy to read on any screen and ready for ad campaigns.",
         "tags": [
           "Website",
           "Landing page",
@@ -112,7 +112,7 @@
       "number": "04",
       "vi": {
         "title": "Dashboard & công cụ nội bộ",
-        "description": "Sắp xếp dữ liệu phức tạp thành màn hình dễ đọc, để đội vận hành làm việc nhanh hơn mỗi ngày.",
+        "description": "Sắp xếp dữ liệu và quy trình phức tạp thành màn hình dễ đọc. Hợp với đội vận hành đang mất thời gian vì công cụ khó dùng.",
         "tags": [
           "Dashboard",
           "CMS",
@@ -122,7 +122,7 @@
       },
       "en": {
         "title": "Dashboards & internal tools",
-        "description": "Complex data turned into clear screens, so operations teams work faster every day.",
+        "description": "Complex data and processes turned into clear screens. For operations teams losing time to tools that are hard to use.",
         "tags": [
           "Dashboard",
           "CMS",
@@ -136,7 +136,7 @@
       "number": "05",
       "vi": {
         "title": "Design system",
-        "description": "Bộ component và token dùng chung, giúp sản phẩm nhất quán và đội ngũ ra tính năng mới nhanh hơn.",
+        "description": "Một bộ component và token dùng chung cho cả designer lẫn dev. Hợp khi sản phẩm nhiều màn, nhiều người làm và giao diện bắt đầu lệch nhau.",
         "tags": [
           "Foundation",
           "Component",
@@ -146,7 +146,7 @@
       },
       "en": {
         "title": "Design system",
-        "description": "Shared components and tokens that keep the product consistent and help your team ship new features faster.",
+        "description": "One set of components and tokens for designers and developers. For products with many screens and contributors where the UI has started to drift.",
         "tags": [
           "Foundation",
           "Components",
@@ -160,7 +160,7 @@
       "number": "06",
       "vi": {
         "title": "Prototype & bàn giao cho dev",
-        "description": "Prototype bấm thử được để kiểm chứng ý tưởng, kèm file bàn giao rõ ràng để dev dựng đúng ngay từ lần đầu.",
+        "description": "Prototype bấm được để thử ý tưởng trước khi tốn chi phí lập trình, kèm file bàn giao có spec cho dev.",
         "tags": [
           "Prototype",
           "Spec",
@@ -170,7 +170,7 @@
       },
       "en": {
         "title": "Prototyping & dev handoff",
-        "description": "Clickable prototypes to test ideas, plus clear handoff files so developers build it right the first time.",
+        "description": "Clickable prototypes to test ideas before you pay for development, plus handoff files with specs for developers.",
         "tags": [
           "Prototype",
           "Spec",
@@ -184,7 +184,7 @@
       "number": "07",
       "vi": {
         "title": "Đồng hành dài hạn theo tháng",
-        "description": "Gói theo tháng cho sản phẩm cần thiết kế liên tục: ưu tiên việc gấp, review định kỳ và hỗ trợ sau ngày ra mắt.",
+        "description": "Có designer làm đều mỗi tháng mà không cần tuyển thêm người. Ưu tiên việc gấp, review định kỳ và hỗ trợ sau ngày ra mắt.",
         "tags": [
           "Gói tháng",
           "Review định kỳ",
@@ -193,7 +193,7 @@
       },
       "en": {
         "title": "Monthly retainer",
-        "description": "A monthly plan for products that need design all the time: urgent tasks first, regular reviews and support after launch.",
+        "description": "Steady design work every month without a new hire. Urgent tasks first, regular reviews and support after launch.",
         "tags": [
           "Monthly plan",
           "Regular reviews",

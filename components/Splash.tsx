@@ -152,7 +152,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
         const p = calm ? 1 : Math.min(Math.max((clock - 0.25 - i * 0.07) / MOTION.intro, 0), 1);
         const settle = 1 - (1 - p) ** 4;
         const alpha = Math.min(p * 2.5, 1) * Math.max(1 - i * 0.07, 0.4);
-        if (!alpha) return;
+        if (!alpha || !ring.sprite.width || !ring.sprite.height) return;
         const way = i % 2 ? 1 : -1; // Vòng trong cùng quay ngược chiều kim đồng hồ.
         const spin = calm ? 0 : way * ((clock * 2 * Math.PI) / MOTION.turn - (1 - settle) * 0.7);
         const depth = (i + 1) / MOTION.rings;
