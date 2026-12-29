@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./RunningLine.module.css";
 
 /** Đường kính chấm và khoảng hở giữa chấm với hai đầu viền, tính bằng px. */
-const DOT = 2;
-const GAP = 1;
+const DOT = 6;
+const GAP = 4;
 
 /** Viền nút có một chấm tròn chạy vòng quanh; viền hở ra ở hai bên chấm. Đặt trong một nút bo tròn. */
 export function RunningLine() {
