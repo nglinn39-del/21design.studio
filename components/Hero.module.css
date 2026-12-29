@@ -39,7 +39,8 @@
   .book { width: auto; min-height: 48px; }
 }
 @media (min-width: 1280px) {
-  .inner h1 { max-width: 925px; }
+  .inner h1 { max-width: 850px; }
+  .focus { white-space: nowrap; }
   .inner { gap: 64px; padding-block: 96px; }
   .details { grid-template-columns: minmax(0, 652fr) minmax(0, 508fr); gap: 120px; }
   .meta { flex-wrap: nowrap; justify-content: space-between; gap: 24px; }
