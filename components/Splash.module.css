@@ -15,10 +15,11 @@
 .splash[data-leaving]::before { opacity: 0; }
 .symbol, .enter { z-index: 2; }
 .enter { position: absolute; right: var(--edge); bottom: var(--edge); opacity: 0; }
-/* Viền trắng do RunningLine vẽ, để chấm tròn chạy được trên viền. */
-.splash .enter:not(:hover, :focus-visible) { border-color: transparent; }
-.enter:is(:hover, :focus-visible) > svg:first-child { opacity: 0; transition: opacity 0s 0.46s; }
+/* Viền trắng cùng màu chữ, vì viền mặc định quá chìm trên nền đen. */
+.splash .enter:not(:hover, :focus-visible) { border-color: var(--text-primary); }
 .enter > span[aria-hidden] { color: var(--text-primary); }
+/* Vòng sáng lan ra đều đặn, gợi ý bấm. */
+.enter::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: ping 2.4s 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
 
 .splash[data-ready] .symbol { opacity: 1; animation: focus 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .splash[data-ready] .enter { opacity: 1; animation: rise 0.8s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
@@ -31,4 +32,5 @@
 @keyframes focus { from { opacity: 0; filter: blur(24px); scale: 0.86; } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 @keyframes through { from { opacity: 1; } 40% { opacity: 1; } to { opacity: 0; scale: 2.4; filter: blur(14px); } }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgb(249 248 243 / 0.5); } 70%, to { box-shadow: 0 0 0 20px rgb(249 248 243 / 0); } }
 @keyframes cover { from { opacity: 0; } }

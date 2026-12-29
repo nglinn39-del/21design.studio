@@ -1,7 +1,0 @@
-.svg { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; fill: none; stroke: currentColor; pointer-events: none; }
-.svg rect { vector-effect: none; }
-.line { stroke-width: 1; stroke-dashoffset: var(--half); animation: line 4.5s linear infinite; }
-.dot { stroke-linecap: round; animation: dot 4.5s linear infinite; }
-@keyframes line { to { stroke-dashoffset: calc(var(--half) + var(--around)); } }
-@keyframes dot { to { stroke-dashoffset: var(--around); } }
-@media (prefers-reduced-motion: reduce) { .line, .dot { animation: none; } }
