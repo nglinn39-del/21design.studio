@@ -4,6 +4,7 @@
 .logo { width: 243px; height: auto; }
 .columns { display: grid; gap: 28px; }
 .columns ul { display: grid; justify-items: start; gap: 16px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
+.columns .tabs { font-weight: 600; }
 .item { display: inline-flex; align-items: center; gap: 16px; }
 .item svg { flex: none; color: var(--text-secondary); }
 .social svg { color: var(--text-muted); }

@@ -20,7 +20,8 @@ export function Footer({ t }: { t: Dictionary }) {
           <div className={styles.columns} data-reveal="rise">
             <div>
               <h2 className="caption">{t.footer.studio}</h2>
-              <ul>
+              <ul className={styles.tabs}>
+                <li><SiteLink href={links.home}>{t.nav.top}</SiteLink></li>
                 <li><SiteLink href={links.work}>{t.nav.work}</SiteLink></li>
                 <li><SiteLink href={links.studio}>{t.nav.studio}</SiteLink></li>
               </ul>
