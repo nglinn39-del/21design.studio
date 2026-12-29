@@ -1,4 +1,4 @@
-.button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 15px 23px; border: 1px solid transparent; border-radius: 999px; font-size: var(--button); font-weight: 600; line-height: 1; white-space: nowrap; transition: background-color 0.25s ease, color 0.15s ease, border-color 0.25s ease; }
+.button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 15px 23px; border: 1px solid transparent; border-radius: 999px; font-size: var(--button); font-weight: 600; line-height: 1; white-space: nowrap; }
 .primary { background: var(--bg-inverse); color: var(--text-inverse); }
 .secondary { border-color: var(--border-default); color: var(--text-primary); }
 .accent { background: var(--accent-strong); color: var(--text-inverse); }
@@ -6,42 +6,21 @@
 
 /* --go: 0 lúc nghỉ, 1 lúc hover. Mọi chuyển động trong nút tính từ số này. */
 .button { --go: 0; }
-.label, .arrow, .stem, .head { transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease; }
+/* Mặt hover: màu chạy từ trái sang phải làm đầy nút, rời chuột thì rút về bên trái. */
+.fill { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: inherit; background: var(--accent-strong); color: var(--text-inverse); clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0 round 999px); transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
+.accent .fill { background: var(--bg-inverse); }
+
+/* Thân mũi tên dài thêm 8px, chữ lùi 4px nên cả cụm vẫn nằm chính giữa nút. */
+.label, .arrow, .stem, .head { transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
 .arrow { flex: none; overflow: visible; }
-/* Thân dài thêm 8px, chữ lùi 4px nên cả cụm vẫn nằm chính giữa nút. */
 .label, .arrow { transform: translateX(calc(var(--go) * -4px)); }
 .stem { transform-origin: 1px 50%; transform: scaleX(calc(1 + var(--go) * 0.667)); }
 .head { transform: translateX(calc(var(--go) * 8px)); }
 
-/* Nút không có sẵn mũi tên */
-.alone { transform: translateX(calc(var(--go) * -10px)); }
-.hiddenArrow { position: absolute; right: 13px; top: calc(50% - 6px); opacity: var(--go); transform: translateX(calc((1 - var(--go)) * -8px)); }
-.hiddenArrow .stem { transform: scaleX(calc(0.3 + var(--go) * 0.7)); transform-origin: 13px 50%; }
-.hiddenArrow .head { transform: none; }
-
-/* Khung chọn kiểu Figma: thu về ôm sát nút, 4 chốt góc nảy ra lần lượt, rồi tới nhãn kích thước. */
-.selection { position: absolute; inset: calc(-6px - (1 - var(--go)) * 10px); z-index: 1; border: 1.5px solid var(--accent-secondary); opacity: var(--go); pointer-events: none; transition: inset 0.32s cubic-bezier(0.3, 1.7, 0.5, 1), opacity 0.12s linear; }
-.selection i { position: absolute; width: 8px; height: 8px; border: 1.5px solid var(--accent-secondary); background: #f9f8f3; transform: scale(var(--go)); transition: transform 0.3s cubic-bezier(0.3, 2, 0.5, 1); }
-.selection i:nth-child(1) { left: -5px; top: -5px; }
-.selection i:nth-child(2) { right: -5px; top: -5px; }
-.selection i:nth-child(3) { right: -5px; bottom: -5px; }
-.selection i:nth-child(4) { left: -5px; bottom: -5px; }
-.size { position: absolute; left: 50%; top: calc(100% + 8px); padding: 4px 6px; border-radius: 4px; background: var(--accent-secondary); color: #f9f8f3; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; transform: translate(-50%, calc((1 - var(--go)) * -10px)) scale(calc(0.6 + var(--go) * 0.4)); transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
-/* Bấm xuống: khung kẹp sát vào nút */
-.button:active:not(:disabled) .selection { inset: -2px; transition-duration: 0.1s; }
-
-.primary:focus-visible:not(:disabled), .secondary:focus-visible { --go: 1; background: var(--accent-strong); border-color: transparent; color: var(--text-inverse); }
-.accent:focus-visible { --go: 1; background: var(--bg-inverse); }
-.button:focus-visible { outline: 0; }
+/* Khi màu đã phủ kín thì nền dưới đổi theo, để mép nút không hé viền màu cũ. Rời chuột thì trả màu ngay. */
+.button:focus-visible:not(:disabled) { --go: 1; border-color: var(--accent-strong); background: var(--accent-strong); transition: background-color 0s 0.46s, border-color 0s 0.46s; }
+.accent:focus-visible:not(:disabled) { border-color: var(--bg-inverse); background: var(--bg-inverse); }
 @media (hover: hover) {
-  .primary:hover:not(:disabled), .secondary:hover { --go: 1; background: var(--accent-strong); border-color: transparent; color: var(--text-inverse); }
-  .accent:hover { --go: 1; background: var(--bg-inverse); }
-  /* Lúc vào thì chạy so le, lúc rời thì tắt ngay */
-  .button:hover .selection i:nth-child(2) { transition-delay: 0.04s; }
-  .button:hover .selection i:nth-child(3) { transition-delay: 0.08s; }
-  .button:hover .selection i:nth-child(4) { transition-delay: 0.12s; }
-  .button:hover .size { transition-delay: 0.14s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .button .selection *, .button .selection { transition: none !important; }
+  .button:hover:not(:disabled) { --go: 1; border-color: var(--accent-strong); background: var(--accent-strong); transition: background-color 0s 0.46s, border-color 0s 0.46s; }
+  .accent:hover:not(:disabled) { border-color: var(--bg-inverse); background: var(--bg-inverse); }
 }
