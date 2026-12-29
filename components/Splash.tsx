@@ -16,7 +16,7 @@ const MOTION = {
   /** Khoảng nghỉ giữa hai lần lặp, tính theo cỡ chữ. Ngôi sao nằm giữa khoảng này. */
   gap: 2.2,
   /** Thời gian quay hết một vòng. Các vòng cùng tốc độ, xen kẽ ngược chiều nhau. */
-  turn: 48,
+  turn: 64,
   symbol: 332,
   drift: 16,
   intro: 1.5,
