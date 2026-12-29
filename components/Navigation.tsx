@@ -65,7 +65,7 @@ export function Navigation({ t, onLangChange }: Props) {
       <header className={`${styles.header} ${scrolled && !open ? styles.scrolled : ""}`}>
         <div className={styles.bar}>
           <a className={styles.logo} href="#top" aria-label={t.nav.home} onClick={close}>
-            <img src={asset("/images/logo.svg")} alt="" width={174} height={44} />
+            <img src={asset("/images/logo.svg")} alt="" width={157} height={44} />
           </a>
           <nav className={styles.links}>
             <SiteLink href={links.work}>{t.nav.work}</SiteLink>

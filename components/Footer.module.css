@@ -1,7 +1,7 @@
 .footer { position: relative; width: 100%; max-width: 1440px; margin-inline: auto; padding: 12px; }
 .card { display: grid; gap: 24px; padding: 32px 24px; padding-top: 20px; border-radius: 24px; background: var(--bg-canvas); }
 .main { display: grid; gap: 28px; }
-.logo { width: 270px; height: auto; }
+.logo { width: 243px; height: auto; }
 .columns { display: grid; gap: 28px; }
 .columns ul { display: grid; justify-items: start; gap: 16px; margin-top: 16px; font-size: 17px; line-height: 1.6; }
 .item { display: inline-flex; align-items: center; gap: 16px; }
@@ -13,7 +13,7 @@
   .footer { padding: 32px 24px; }
   .card { gap: 36px; padding: 48px; }
   .main { gap: 40px; }
-  .logo { width: 391px; }
+  .logo { width: 353px; }
   .columns { grid-template-columns: repeat(3, auto); justify-content: start; gap: 48px; }
   .columns ul { font-size: 18px; }
   .item { gap: 12px; }
@@ -24,7 +24,7 @@
   .footer { padding: 48px; }
   .card { gap: 48px; padding: 64px; }
   .main { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 54px; }
-  .logo { width: 100%; max-width: 489px; }
+  .logo { width: 100%; max-width: 441px; }
   .columns ul { font-size: 20px; }
 }
 @media (hover: hover) {

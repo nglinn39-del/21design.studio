@@ -16,7 +16,7 @@ export function Footer({ t }: { t: Dictionary }) {
     <footer className={styles.footer}>
       <div className={styles.card}>
         <div className={styles.main}>
-          <img className={styles.logo} src={asset("/images/logo.svg")} alt="21design.studio" width={174} height={44} />
+          <img className={styles.logo} src={asset("/images/logo.svg")} alt="21design.studio" width={157} height={44} />
           <div className={styles.columns}>
             <div>
               <h2 className="caption">{t.footer.studio}</h2>
