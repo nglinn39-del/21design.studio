@@ -178,6 +178,12 @@ const CONFETTI: Box[] = [
   [521, 230, 17.5, 15], [351, 234.5, 14.5, 11.5],
 ];
 
+/** Từng chữ cái trong ảnh chữ "Joie Talk" (rộng 823px): [dòng, mép trái, mép phải]. */
+const JOIE_LETTERS = [
+  [0, 0, 72], [0, 87, 203], [0, 216, 258], [0, 271, 380],
+  [1, 428, 542], [1, 543, 646], [1, 664, 702], [1, 723, 823],
+] as const;
+
 function JoieTalk() {
   const dir = "/images/work/joie-talk";
   const cheer: Box = [394.75, 181.5, 100, 100];
@@ -185,10 +191,10 @@ function JoieTalk() {
   return (
     <>
       <div className={styles.yellow} />
-      <Group at={[124, 242]} motion="part" vars={{ "--x": -98, "--y": 30, "--r": -11 }}>
+      <Group at={[124, 242]} motion="part" vars={{ "--x": -290, "--y": 30, "--r": -14 }}>
         <Piece src={`${dir}/splash.webp`} frame={[16, 77, 217.5, 330]} />
       </Group>
-      <Group at={[445, 242]} motion="part" vars={{ "--x": 98, "--y": 30, "--r": 11 }}>
+      <Group at={[445, 242]} motion="part" vars={{ "--x": 290, "--y": 30, "--r": 14 }}>
         <Piece src={`${dir}/pairing.webp`} frame={[336, 77, 217.5, 330]} />
         <div className={styles.confetti}>
           {CONFETTI.map((box, i) => (
@@ -198,10 +204,25 @@ function JoieTalk() {
         <Piece src={`${dir}/cheer.webp`} frame={cheer} motion="hop" at="50% 92%" vars={{ "--i": 0.5 }} />
         <Piece src={`${dir}/badge.webp`} frame={cheer} box={[462, 248, 29, 29]} motion="beat" vars={{ "--s": 0.22 }} />
       </Group>
-      <Group at={[287, 407]} motion="part" vars={{ "--x": -7, "--y": 236, "--r": 0 }}>
+      <Group at={[287, 407]} motion="part" vars={{ "--x": -7, "--y": 390, "--r": 0 }}>
         <Piece src={`${dir}/home.webp`} frame={[165.2, 40.92, 243.67, 366.33]} />
         <Piece src={`${dir}/ring.webp`} frame={[239.68, 131.72, 94.75, 94.75]} motion="nod" />
       </Group>
+      <div className={styles.slogan}>
+        {JOIE_LETTERS.map(([line, from, to], i) => {
+          const [x, y] = line === 0 ? [385, 94] : [240, 157];
+          return (
+            <Piece
+              key={i}
+              src={`${dir}/title.webp`}
+              frame={[x, y, 823 * 0.34, 154 * 0.34]}
+              box={[x + from * 0.34, y, (to - from) * 0.34, 154 * 0.34]}
+              motion={i === JOIE_LETTERS.length - 1 ? "lastKey" : "key"}
+              vars={{ "--i": i }}
+            />
+          );
+        })}
+      </div>
       <Group at={[124, 307]} motion="hero">
         <Piece src={`${dir}/cat-shadow.webp`} frame={[88.33, 297.67, 69, 16.67]} motion="shade" />
         <Group at={[124, 307]} motion="leap">
