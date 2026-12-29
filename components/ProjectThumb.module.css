@@ -26,12 +26,21 @@
 /* Ngoài lúc hover thì không khai báo animation, để máy không phải tính gì. */
 .thumb[data-phase="rest"] :is(.piece, .group, .glow) { animation: none; }
 
-/* Dáng giữ nguyên suốt lúc hover */
-.pose {
-  transform:
-    translate(calc(var(--a) * var(--u) * var(--x, 0)), calc(var(--a) * var(--u) * var(--y, 0)))
-    rotate(calc(var(--a) * var(--r, 0) * 1deg))
-    scale(calc(1 + var(--a) * var(--s, 0)));
+/* Vào hover thì bật nhanh để cú bay ra dứt khoát, rời hover thì thu về êm hơn. */
+.thumb[data-phase="play"] .scene { transition: --a 140ms linear; }
+
+/* Nền phóng to như máy quay tiến lại gần */
+.camera { animation: camera 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes camera { from { transform: scale(1); } to { transform: scale(calc(1 + var(--a) * 0.16)); } }
+
+/* Bay ra khỏi khung (o*) rồi lao vào từ hướng khác (i*), dừng ở dáng phóng to. */
+.fly, .rise { animation: fly 1.7s var(--wait, 0s) both; --ease: cubic-bezier(0.18, 1.3, 0.36, 1); }
+.rise { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes fly {
+  0% { transform: perspective(calc(var(--u) * 900)) translate(0, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  17% { transform: perspective(calc(var(--u) * 900)) translate(calc(var(--a) * var(--u) * var(--ox, 0)), calc(var(--a) * var(--u) * var(--oy, 0))) rotateX(0deg) rotateY(0deg) rotate(calc(var(--a) * var(--or, 0) * 1deg)) scale(1); animation-timing-function: step-end; }
+  18% { transform: perspective(calc(var(--u) * 900)) translate(calc(var(--a) * var(--u) * var(--ix, 0)), calc(var(--a) * var(--u) * var(--iy, 0))) rotateX(calc(var(--a) * var(--irx, 0) * 1deg)) rotateY(calc(var(--a) * var(--iry, 0) * 1deg)) rotate(calc(var(--a) * var(--ir, 0) * 1deg)) scale(calc(1 + var(--a) * (var(--is, 1) - 1))); animation-timing-function: var(--ease); }
+  75%, 100% { transform: perspective(calc(var(--u) * 900)) translate(calc(var(--a) * var(--u) * var(--x, 0)), calc(var(--a) * var(--u) * var(--y, 0))) rotateX(0deg) rotateY(0deg) rotate(calc(var(--a) * var(--r, 0) * 1deg)) scale(calc(1 + var(--a) * var(--s, 0))); }
 }
 
 /* Trôi nhẹ qua lại */
@@ -39,6 +48,13 @@
 @keyframes sway {
   0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
   50% { transform: translateY(calc(var(--a) * var(--u) * var(--y, 0))) rotate(calc(var(--a) * var(--r, 0) * 1deg)) scale(calc(1 + var(--a) * var(--s, 0))); }
+}
+
+/* CRM: dải kính xoay nửa vòng và nở to theo điện thoại */
+.spin { animation: spin 2.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes spin {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(calc(var(--a) * 180deg)) scale(calc(1 + var(--a) * 0.3)); }
 }
 
 /* CRM: mảnh cam bay vào khớp với chữ C */
@@ -49,13 +65,30 @@
   28%, 100% { transform: translate(0) rotate(0deg); opacity: 1; }
 }
 
-/* Viettel Post: gập hé rồi mở máy, sau đó biểu đồ mọc lên */
-.lid { animation: lid 1.3s ease-in-out both; }
+/* Viettel Post: máy gập sát lại, bật mở, máy quay lao vào màn hình rồi lùi ra */
+.lid { animation: lid 1.5s both; }
 @keyframes lid {
-  0%, 100% { transform: perspective(calc(var(--u) * 900)) rotateX(0deg); }
-  38% { transform: perspective(calc(var(--u) * 900)) rotateX(calc(var(--a) * -42deg)); }
+  0% { transform: perspective(calc(var(--u) * 900)) rotateX(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  24% { opacity: 1; }
+  26%, 34% { opacity: calc(1 - var(--a)); transform: perspective(calc(var(--u) * 900)) rotateX(calc(var(--a) * -89deg)); animation-timing-function: cubic-bezier(0.2, 1.25, 0.4, 1); }
+  36% { opacity: 1; }
+  80%, 100% { opacity: 1; transform: perspective(calc(var(--u) * 900)) rotateX(0deg); }
 }
-.grow { animation: grow 3.8s calc(0.35s + var(--i) * 0.5s) infinite both; }
+.laptop { animation: laptop 3.6s both; }
+@keyframes laptop {
+  0% { transform: scale(1); animation-timing-function: ease-in-out; }
+  12% { transform: scale(calc(1 - var(--a) * 0.18)); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
+  42%, 62% { transform: scale(calc(1 + var(--a) * 0.75)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { transform: scale(calc(1 + var(--a) * 0.18)); }
+}
+.logo { animation: logo 3.6s both; }
+@keyframes logo {
+  0% { transform: translateY(0) scale(1); animation-timing-function: ease-in-out; }
+  12% { transform: translateY(calc(var(--a) * var(--u) * 24)) scale(calc(1 + var(--a) * 0.12)); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
+  42%, 62% { transform: translateY(calc(var(--a) * var(--u) * -120)) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  90%, 100% { transform: translateY(calc(var(--a) * var(--u) * -30)) scale(calc(1 - var(--a) * 0.15)); }
+}
+.grow { animation: grow 4s calc(1s + var(--i) * 0.5s) infinite both; }
 @keyframes grow {
   0% { transform: scaleY(1); animation-timing-function: ease-in; }
   8% { transform: scaleY(calc(1 - var(--a) * 0.96)); animation-timing-function: cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -80,6 +113,28 @@
   animation: progress 5s linear infinite;
 }
 @keyframes progress { from { --p: 0; } to { --p: 1; } }
+/* Điện thoại lao thẳng vào người xem, biến mất rồi bay tới từ xa */
+.warp { animation: warp 1.7s both; }
+@keyframes warp {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  18% { transform: scale(calc(1 + var(--a) * 2.4)) rotate(calc(var(--a) * 12deg)); opacity: calc(1 - var(--a)); animation-timing-function: step-end; }
+  19% { transform: scale(calc(1 - var(--a) * 0.95)) rotate(calc(var(--a) * -200deg)); opacity: 1; animation-timing-function: cubic-bezier(0.18, 1.25, 0.36, 1); }
+  78%, 100% { transform: scale(calc(1 + var(--a) * 0.12)) rotate(0deg); opacity: 1; }
+}
+/* Robot nhảy vọt ra khỏi màn hình */
+.popout { animation: popout 3s 1s infinite both; }
+@keyframes popout {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); animation-timing-function: cubic-bezier(0.2, 1.4, 0.4, 1); }
+  22%, 62% { transform: translateY(calc(var(--a) * var(--u) * -8)) scale(calc(1 + var(--a) * 0.7)) rotate(calc(var(--a) * -9deg)); animation-timing-function: ease-in-out; }
+  42% { transform: translateY(calc(var(--a) * var(--u) * -8)) scale(calc(1 + var(--a) * 0.7)) rotate(calc(var(--a) * 9deg)); animation-timing-function: ease-in-out; }
+}
+/* Sao hút về tâm rồi nổ tung ra */
+.burst { animation: burst 1.7s both; }
+@keyframes burst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); animation-timing-function: ease-in; }
+  20% { transform: translate(calc(var(--a) * var(--u) * var(--dx)), calc(var(--a) * var(--u) * var(--dy))) rotate(0deg) scale(calc(1 - var(--a) * 0.9)); animation-timing-function: cubic-bezier(0.18, 1.35, 0.36, 1); }
+  75%, 100% { transform: translate(calc(var(--a) * var(--u) * var(--dx) * -0.1), calc(var(--a) * var(--u) * var(--dy) * -0.1)) rotate(calc(var(--a) * 180deg)) scale(calc(1 + var(--a) * 0.5)); }
+}
 .nod { animation: nod 2.4s ease-in-out infinite; }
 @keyframes nod {
   0%, 50%, 100% { transform: rotate(0deg) scale(1); }
@@ -87,9 +142,9 @@
   75% { transform: rotate(calc(var(--a) * 7deg)) scale(calc(1 + var(--a) * 0.06)); }
 }
 .type1, .type2, .type3 { clip-path: inset(0 calc(var(--a) * var(--p) * 100%) 0 0); }
-.type1 { animation: type1 5.5s linear infinite; }
-.type2 { animation: type2 5.5s linear infinite; }
-.type3 { animation: type3 5.5s linear infinite; }
+.type1 { animation: type1 4s 0.5s linear both; }
+.type2 { animation: type2 4s 0.5s linear both; }
+.type3 { animation: type3 4s 0.5s linear both; }
 @keyframes type1 { 0% { --p: 0; } 3%, 6% { --p: 1; } 18%, 100% { --p: 0; } }
 @keyframes type2 { 0% { --p: 0; } 3%, 18% { --p: 1; } 29%, 100% { --p: 0; } }
 @keyframes type3 { 0% { --p: 0; } 3%, 29% { --p: 1; } 36%, 100% { --p: 0; } }
@@ -109,13 +164,25 @@
   50% { opacity: var(--a); transform: scale(1.25); }
 }
 
-/* Joie Talk */
+/* Joie Talk: ba màn chụm lại, rồi bung ra hai bên như xòe bài */
+.fan { animation: fan 1.6s both; }
+@keyframes fan {
+  0% { transform: translateX(0) rotate(0deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  20%, 28% { transform: translateX(calc(var(--a) * var(--u) * var(--hide))) rotate(0deg); animation-timing-function: cubic-bezier(0.18, 1.4, 0.36, 1); }
+  75%, 100% { transform: translateX(calc(var(--a) * var(--u) * var(--x))) rotate(calc(var(--a) * var(--r) * 1deg)); }
+}
+.punch { animation: punch 1.6s both; }
+@keyframes punch {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  20%, 28% { transform: scale(calc(1 - var(--a) * 0.16)); animation-timing-function: cubic-bezier(0.18, 1.8, 0.36, 1); }
+  75%, 100% { transform: scale(calc(1 + var(--a) * 0.08)); }
+}
 .yellow { position: absolute; inset: 0; background: #ffd429; }
 .hop { animation: hop 1.4s calc(var(--i, 0) * -1s) infinite; }
 @keyframes hop {
   0%, 100% { transform: translateY(0) rotate(0deg) scale(1); animation-timing-function: ease-out; }
   12% { transform: translateY(0) rotate(0deg) scale(calc(1 + var(--a) * 0.04), calc(1 - var(--a) * 0.06)); animation-timing-function: ease-out; }
-  42% { transform: translateY(calc(var(--a) * var(--u) * -14)) rotate(calc(var(--a) * 5deg)) scale(1); animation-timing-function: ease-in; }
+  42% { transform: translateY(calc(var(--a) * var(--u) * -26)) rotate(calc(var(--a) * 9deg)) scale(calc(1 + var(--a) * 0.12)); animation-timing-function: ease-in; }
   72% { transform: translateY(0) rotate(0deg) scale(calc(1 + var(--a) * 0.03), calc(1 - var(--a) * 0.04)); }
 }
 .blink { animation: blink 0.7s ease-in-out infinite; }
@@ -133,12 +200,24 @@
   85%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
 }
 
-/* Tài chính & Đầu tư: thanh và vòng tiến độ chạy lại từ 0 */
-.fill, .ring { animation: count 4.4s infinite; }
+/* Tài chính & Đầu tư: máy quay lao vào số liệu, lùi ra thì màn đăng nhập bay vào */
+.focus { animation: focus 3.2s both; }
+@keyframes focus {
+  0% { transform: translateX(0) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1); }
+  28%, 56% { transform: translateX(calc(var(--a) * var(--u) * 93)) scale(calc(1 + var(--a) * 1.05)); animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1); }
+  88%, 100% { transform: translateX(calc(var(--a) * var(--u) * -12)) scale(calc(1 + var(--a) * 0.06)); }
+}
+.late { animation: late 3.2s both; }
+@keyframes late {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  12%, 58% { transform: translate(calc(var(--a) * var(--u) * 330), calc(var(--a) * var(--u) * 60)) rotate(calc(var(--a) * 50deg)) scale(1); animation-timing-function: cubic-bezier(0.18, 1, 0.3, 1); }
+  92%, 100% { transform: translate(calc(var(--a) * var(--u) * 16), calc(var(--a) * var(--u) * 8)) rotate(calc(var(--a) * 5deg)) scale(calc(1 + var(--a) * 0.1)); }
+}
+.fill, .ring { animation: count 3.2s both; }
 @keyframes count {
   0% { --p: 0; animation-timing-function: ease-in; }
-  9%, 14% { --p: 1; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
-  48%, 100% { --p: 0; }
+  9%, 24% { --p: 1; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  58%, 100% { --p: 0; }
 }
 .fill { clip-path: inset(0 calc(var(--a) * var(--p) * 100%) 0 0); }
 .ring {
