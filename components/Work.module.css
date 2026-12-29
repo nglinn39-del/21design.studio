@@ -4,8 +4,8 @@
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .card { display: grid; align-content: start; gap: 12px; }
 .meta { display: grid; gap: 8px; }
-.meta h3 { font-size: 17px; font-weight: 600; line-height: 1.4; }
-.meta p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+.meta h3 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+.meta p { font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
 
 @media (min-width: 768px) {
   .panel { gap: 48px; padding: 96px 40px; }

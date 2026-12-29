@@ -25,16 +25,17 @@
   --font-display: "Bricolage Grotesque", "Manrope", sans-serif;
   --font-script: "Playwrite US Trad", cursive;
 
-  --display: min(38px, 10.13vw);
-  --display-script: min(30px, 8vw);
-  --h2: min(34px, 9.07vw);
-  --h2-script: min(26px, 6.93vw);
-  --h3: 20px;
-  --lead: 17px;
-  --label: 16px;
-  --caption: 11px;
-  --button: 15px;
-  --field: 15px;
+  --display: min(11.7vw, 64px);
+  --display-leading: 1.2;
+  --display-script: min(8.25vw, 45px);
+  --h2: min(10.67vw, 52px);
+  --h2-script: min(8vw, 39px);
+  --h3: 22px;
+  --lead: 18px;
+  --label: 17px;
+  --caption: 12px;
+  --button: 16px;
+  --field: 16px;
 
   /* Bo góc theo Foundation: radius/xl (tấm nền lớn), radius/card (thumb dự án), radius/lg (card form). Mỗi thiết bị giảm 4px. */
   --panel-radius: 32px;
@@ -69,15 +70,13 @@
 
 @media (min-width: 768px) {
   :root {
-    --display: 72px;
-    --display-script: 46px;
-    --h2: 48px;
-    --h2-script: 32px;
-    --h3: 22px;
-    --lead: 18px;
-    --label: 17px;
-    --caption: 12px;
-    --field: 16px;
+    --display: 84px;
+    --display-script: 52px;
+    --h2: 60px;
+    --h2-script: 38px;
+    --h3: 24px;
+    --lead: 20px;
+    --label: 18px;
     --gutter: 40px;
     --panel-radius: 36px;
     --card-radius: 28px;
@@ -92,13 +91,12 @@
     --card-radius: 32px;
     --form-radius: 24px;
     --display: 86px;
+    --display-leading: 1.08;
     --display-script: 53px;
     --h2: 64px;
     --h2-script: 40px;
     --h3: 24px;
     --lead: 20px;
-    --label: 18px;
-    --button: 16px;
     --gutter: 48px;
     --section: 128px;
   }
@@ -120,7 +118,7 @@ svg * { vector-effect: non-scaling-stroke; }
 
 .container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
 .display, .h2 { font-family: var(--font-display); font-weight: 700; }
-.display { font-size: var(--display); line-height: 1.08; }
+.display { font-size: var(--display); line-height: var(--display-leading); }
 .h2 { font-size: var(--h2); line-height: 1.15; }
 .script { font-family: var(--font-script); font-weight: 400; line-height: 0; }
 .display .script { font-size: var(--display-script); }

@@ -38,3 +38,5 @@
 .form > :nth-child(4) { animation-delay: 0.24s !important; }
 .form > :nth-child(5) { animation-delay: 0.32s !important; }
 .form > :nth-child(6) { animation-delay: 0.4s !important; }
+/* Để câu viết tay nằm gọn một dòng trong khung trên mobile. */
+@media (max-width: 767px) { .intro h2 :global(.script) { font-size: min(7vw, 39px); } }

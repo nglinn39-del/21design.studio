@@ -8,7 +8,6 @@ export function Hero({ t }: { t: Dictionary }) {
   const { hero } = t;
   return (
     <section className={styles.hero}>
-      <HeroGraphic />
       <div className={`container ${styles.inner}`}>
         <h1 className="display hero-title">
           {hero.line1}
@@ -18,6 +17,7 @@ export function Hero({ t }: { t: Dictionary }) {
           <span className={`script ${styles.focus}`} style={{ color: "var(--text-brand-secondary)" }}>{hero.script2}</span>
         </h1>
         <div className={styles.details}>
+          <HeroGraphic />
           <dl className={styles.meta}>
             {hero.facts.map(([label, value]) => (
               <div key={label}><dt className="caption">{label}</dt><dd>{value}</dd></div>
