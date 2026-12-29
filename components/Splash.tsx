@@ -233,8 +233,8 @@ export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () 
   return (
     <div ref={root} className={`dark ${styles.splash}`} data-leaving={leaving ? "" : undefined} onClick={() => leave.current()}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-      <img className={styles.symbol} src={asset("/images/symbol.svg")} alt="21design.studio" width={290} height={290} />
-      <button type="button" className={buttonClass("primary", styles.enter)}>
+      <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={290} height={290} />
+      <button type="button" className={buttonClass("secondary", styles.enter)}>
         <ButtonContent label={label} arrow />
       </button>
       <noscript><style>{`.${styles.splash}{display:none!important}`}</style></noscript>

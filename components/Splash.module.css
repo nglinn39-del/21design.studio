@@ -11,6 +11,8 @@
 .splash[data-leaving]::before { opacity: 0; }
 .symbol, .enter { z-index: 2; }
 .enter { position: absolute; bottom: max(40px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; opacity: 0; }
+/* Viền trắng cùng màu chữ, vì viền mặc định quá chìm trên nền đen. */
+.splash .enter:not(:hover, :focus-visible) { border-color: var(--text-primary); }
 .enter > span[aria-hidden] { color: var(--text-primary); }
 /* Vòng sáng lan ra đều đặn, gợi ý bấm. */
 .enter::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: ping 2.4s 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
