@@ -133,14 +133,6 @@ html[data-motion] [data-reveal="title"][data-shown] .script { animation: write 1
   to { mask: linear-gradient(100deg, #000 46%, transparent 54%) 0 0 / 220% 100% no-repeat; }
 }
 
-/* Tấm nền lớn nở ra hai bên theo tay cuộn, như kéo rộng một frame. Trình duyệt chưa hỗ trợ thì đứng yên. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .panel-grow { animation: panel-grow linear both; animation-timeline: view(); animation-range: entry 0% entry min(70vh, 100%); }
-  }
-}
-@keyframes panel-grow { from { clip-path: inset(0 4.5% round var(--panel-radius)); } to { clip-path: inset(0 0 round var(--panel-radius)); } }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

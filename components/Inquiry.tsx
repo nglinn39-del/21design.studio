@@ -73,7 +73,7 @@ export function Inquiry({ t }: { t: Dictionary }) {
 
   return (
     <section className={styles.wrap} id="contact">
-      <div className={`dark panel-grow ${styles.panel}`}>
+      <div className={`dark ${styles.panel}`}>
         <div className={styles.intro}>
           <h2 className="h2" data-reveal="title">
             {inquiry.heading.main}

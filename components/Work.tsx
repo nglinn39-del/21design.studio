@@ -7,7 +7,7 @@ import styles from "./Work.module.css";
 export function Work({ t }: { t: Dictionary }) {
   return (
     <section className="container" id="work">
-      <div className={`panel-grow ${styles.panel}`}>
+      <div className={`${styles.panel}`}>
         <div className={styles.header}>
           <h2 className="display" data-reveal="title">{t.work.heading}</h2>
           <Button href={links.allProjects} variant="secondary" arrow className={styles.all}>{t.work.all}</Button>

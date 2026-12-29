@@ -12,7 +12,7 @@ export function Process({ t }: { t: Dictionary }) {
 
   return (
     <section className="container" id="process">
-      <div className={`dark panel-grow ${styles.panel}`}>
+      <div className={`dark ${styles.panel}`}>
         <p className={styles.label}>
           <img src={asset("/images/symbol.svg")} alt="" width={24} height={24} />
           {process.label}
