@@ -2,7 +2,7 @@
 .graphic { display: none; }
 
 @media (min-width: 1280px) {
-  .graphic { display: block; position: absolute; top: 61px; left: min(calc(50% + 163px), calc(100% - 500px)); width: 538px; height: 529px; }
+  .graphic { display: block; position: absolute; top: 61px; left: min(calc(50% + 43px), calc(100% - 620px)); width: 538px; height: 529px; }
   .still { width: 100%; height: 100%; }
   /* Rộng hơn hình tĩnh 30px mỗi bên để vùng mờ lúc mở đầu không bị cắt. */
   .canvas { position: absolute; top: -30px; left: -30px; width: 598px; height: 589px; opacity: 0; }
