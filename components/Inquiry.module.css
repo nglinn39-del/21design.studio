@@ -1,10 +1,10 @@
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
-.panel { display: grid; gap: 40px; padding: 32px 20px; border-radius: var(--panel-radius); background: var(--bg-canvas); color: var(--text-primary); }
+.panel { display: grid; gap: 40px; padding: 32px 20px; border-radius: calc(var(--panel-radius) * var(--smooth)); corner-shape: var(--corner); background: var(--bg-canvas); color: var(--text-primary); }
 .intro { display: grid; align-content: center; gap: 24px; }
 .intro p { max-width: 540px; color: var(--text-secondary); }
-.form { --bg-inverse: #231f1b; --text-inverse: #f9f8f3; --text-primary: #231f1b; --text-secondary: #4d4843; --text-muted: #6f6a64; --border-default: #d7d2c8; display: grid; gap: 24px; min-width: 0; padding: 48px 20px; border-radius: 24px; background: var(--bg-surface); color: var(--text-primary); font-size: var(--field); }
+.form { --bg-inverse: #231f1b; --text-inverse: #f9f8f3; --text-primary: #231f1b; --text-secondary: #4d4843; --text-muted: #6f6a64; --border-default: #d7d2c8; display: grid; gap: 24px; min-width: 0; padding: 48px 20px; border-radius: calc(var(--form-radius) * var(--smooth)); corner-shape: var(--corner); background: var(--bg-surface); color: var(--text-primary); font-size: var(--field); }
 .field { display: grid; gap: 8px; color: var(--text-secondary); }
-.field input, .field textarea { width: 100%; padding: 16px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary); line-height: 1.6; }
+.field input, .field textarea { width: 100%; padding: 16px; border: 1px solid var(--border-default); border-radius: calc(12px * var(--smooth)); corner-shape: var(--corner); background: var(--bg-surface); color: var(--text-primary); line-height: 1.6; }
 .field textarea { display: block; min-height: 140px; resize: vertical; }
 .field ::placeholder { color: var(--text-muted); opacity: 1; }
 .field :is(input, textarea):focus { outline: 0; border-color: #a8441f; box-shadow: 0 0 0 1px #a8441f, 0 0 0 4px rgb(196 161 89 / 0.22); }

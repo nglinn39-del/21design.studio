@@ -1,4 +1,4 @@
-.panel { display: grid; gap: 32px; padding: 64px 20px; border-radius: var(--panel-radius); background: var(--bg-canvas); }
+.panel { display: grid; gap: 32px; padding: 64px 20px; border-radius: calc(var(--panel-radius) * var(--smooth)); corner-shape: var(--corner); background: var(--bg-canvas); }
 .header { display: grid; justify-items: center; gap: 12px; text-align: center; }
 .all { font-size: 16px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }

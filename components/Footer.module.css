@@ -1,5 +1,5 @@
 .footer { position: relative; width: 100%; max-width: 1440px; margin-inline: auto; padding: 12px var(--gutter) 20px; }
-.card { display: grid; gap: 24px; padding: 32px 20px; border-radius: var(--panel-radius); background: var(--bg-canvas); }
+.card { display: grid; gap: 24px; padding: 32px 20px; border-radius: calc(var(--panel-radius) * var(--smooth)); corner-shape: var(--corner); background: var(--bg-canvas); }
 .main { display: grid; gap: 28px; }
 .logo { width: 243px; height: auto; }
 .columns { display: grid; gap: 28px; }

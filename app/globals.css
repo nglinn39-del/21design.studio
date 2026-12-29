@@ -36,10 +36,20 @@
   --button: 15px;
   --field: 15px;
 
-  /* radius/xl trong Foundation: bo góc của mọi tấm nền lớn. */
-  --panel-radius: 40px;
+  /* Bo góc theo Foundation: radius/xl (tấm nền lớn), radius/card (thumb dự án), radius/lg (card form). Mỗi thiết bị giảm 4px. */
+  --panel-radius: 32px;
+  --card-radius: 24px;
+  --form-radius: 16px;
+  /* Corner smoothing 60% như Figma: đường cong bắt đầu xa hơn 1,6 lần và phẳng dần vào cạnh.
+     Trình duyệt chưa hỗ trợ corner-shape thì dùng góc tròn thường, cùng số px. */
+  --smooth: 1;
+  --corner: round;
   --gutter: 20px;
   --section: 64px;
+}
+
+@supports (corner-shape: superellipse(1.78)) {
+  :root { --smooth: 1.6; --corner: superellipse(1.78); }
 }
 
 /* Vùng nền tối dùng bộ màu Dark của Foundation. */
@@ -69,12 +79,18 @@
     --caption: 12px;
     --field: 16px;
     --gutter: 40px;
+    --panel-radius: 36px;
+    --card-radius: 28px;
+    --form-radius: 20px;
     --section: 96px;
   }
 }
 
 @media (min-width: 1280px) {
   :root {
+    --panel-radius: 40px;
+    --card-radius: 32px;
+    --form-radius: 24px;
     --display: 86px;
     --display-script: 53px;
     --h2: 64px;
