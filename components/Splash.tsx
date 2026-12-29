@@ -18,6 +18,7 @@ const MOTION = {
   /** Thời gian quay hết một vòng. Các vòng cùng tốc độ, xen kẽ ngược chiều nhau. */
   turn: 64,
   symbol: 332,
+  drift: 16,
   intro: 1.5,
   exit: 1.15,
 };
@@ -103,6 +104,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
     let rings: Ring[] = [];
     let width = 0, height = 0, unit = 1, ratio = 1;
     let frame = 0, last = 0, clock = 0, gone = -1, cancelled = false;
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const measure = () => {
       ratio = Math.min(devicePixelRatio || 1, 2);
@@ -111,7 +113,7 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       unit = (node.querySelector("img")?.offsetWidth ?? MOTION.symbol) / MOTION.symbol;
-      const reach = Math.hypot(width, height) / 2 + 32;
+      const reach = Math.hypot(width, height) / 2 + MOTION.drift * 2;
       rings = [];
       for (let i = 0; i < MOTION.rings; i++) {
         const radius = MOTION.firstRadius * MOTION.growth ** i * unit;
@@ -134,6 +136,10 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
       }
       if (!calm || gone >= 0) frame = requestAnimationFrame(draw);
 
+      const follow = 1 - Math.exp(-delta * 4);
+      pointer.x += (pointer.tx - pointer.x) * follow;
+      pointer.y += (pointer.ty - pointer.y) * follow;
+
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
@@ -149,9 +155,10 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
         if (!alpha) return;
         const way = i % 2 ? 1 : -1; // Vòng trong cùng quay ngược chiều kim đồng hồ.
         const spin = calm ? 0 : way * ((clock * 2 * Math.PI) / MOTION.turn - (1 - settle) * 0.7);
+        const depth = (i + 1) / MOTION.rings;
         const scale = ratio * rush * (0.72 + 0.28 * settle);
-        const cx = (width / 2) * ratio;
-        const cy = (height / 2) * ratio;
+        const cx = (width / 2 - pointer.x * MOTION.drift * depth) * ratio;
+        const cy = (height / 2 - pointer.y * MOTION.drift * depth) * ratio;
         ctx.globalAlpha = alpha;
         for (let copy = 0; copy < MOTION.repeat; copy++) {
           const angle = spin + i * 0.31 + (copy / MOTION.repeat) * 2 * Math.PI;
@@ -180,6 +187,11 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
 
     const paint = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
     const resize = () => { if (gone < 0) { measure(); if (calm) paint(); } };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || calm) return;
+      pointer.tx = (event.clientX / width) * 2 - 1;
+      pointer.ty = (event.clientY / height) * 2 - 1;
+    };
 
     leave.current = () => {
       if (gone >= 0 || cancelled) return;
@@ -209,11 +221,13 @@ export function Splash({ label, fade = false, onEnter, onDone }: { label: string
     };
     addEventListener("keydown", key);
     addEventListener("resize", resize);
+    addEventListener("pointermove", move, { passive: true });
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
       removeEventListener("keydown", key);
       removeEventListener("resize", resize);
+      removeEventListener("pointermove", move);
     };
   }, []);
 
