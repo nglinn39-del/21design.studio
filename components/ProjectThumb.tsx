@@ -197,6 +197,7 @@ function JoieTalk() {
   return (
     <>
       <div className={styles.yellow} />
+      <Piece src={`${dir}/bg.webp`} frame={[0, 0, 560, 407]} />
       <Group at={[124, 242]} motion="part" vars={{ "--x": -290, "--y": 30, "--r": -14 }}>
         <Piece src={`${dir}/splash.webp`} frame={[16, 77, 217.5, 330]} />
       </Group>
