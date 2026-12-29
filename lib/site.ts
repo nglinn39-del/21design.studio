@@ -13,6 +13,7 @@ export const inquiryEndpoint = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT ?? "";
 
 /** `null` là trang hoặc địa chỉ chưa có: hiện chữ nhưng chưa bấm được. */
 export const links: Record<string, string | null> = {
+  home: "#top",
   work: "#work",
   contact: "#contact",
   process: "#process",

@@ -79,9 +79,10 @@ function drawArc(radius: number, scale: number, color: string, family: string): 
 
 /**
  * Màn mở đầu: chữ 21design.studio xoay quanh biểu tượng 21, phủ kín trang cho tới khi khách bấm vào.
+ * `fade`: hiện dần lên trên trang đang xem, dùng khi khách bấm logo để quay lại.
  * `onEnter` chạy lúc bắt đầu mở ra (trang bên dưới diễn phần mở màn), `onDone` khi màn này đã tan hết.
  */
-export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () => void; onDone: () => void }) {
+export function Splash({ label, fade = false, onEnter, onDone }: { label: string; fade?: boolean; onEnter: () => void; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const leave = useRef(() => {});
@@ -214,7 +215,7 @@ export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () 
     ]).then(begin, begin);
 
     const key = (event: KeyboardEvent) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
+      if (event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
       event.preventDefault();
       leave.current();
     };
@@ -231,7 +232,7 @@ export function Splash({ label, onEnter, onDone }: { label: string; onEnter: () 
   }, []);
 
   return (
-    <div ref={root} className={`dark ${styles.splash}`} data-leaving={leaving ? "" : undefined} onClick={() => leave.current()}>
+    <div ref={root} className={`dark ${styles.splash}`} data-fade={fade ? "" : undefined} data-leaving={leaving ? "" : undefined} onClick={() => leave.current()}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
       <img className={styles.symbol} src={asset("/images/symbol-light.svg")} alt="21design.studio" width={332} height={332} />
       <button type="button" className={buttonClass("secondary", styles.enter)}>

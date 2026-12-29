@@ -21,6 +21,7 @@ export function Home({ initialLang }: { initialLang: Lang }) {
   const t = getDictionary(lang);
   // Màn mở đầu: "cover" đang phủ kín, "opening" đang tan ra, "off" đã xong.
   const [splash, setSplash] = useState<"cover" | "opening" | "off">("cover");
+  const [returning, setReturning] = useState(false);
   const covered = splash === "cover";
 
   // Link trỏ thẳng tới một phần của trang thì vào luôn, không qua màn mở đầu.
@@ -36,6 +37,19 @@ export function Home({ initialLang }: { initialLang: Lang }) {
     document.title = t.meta.title;
   }, [lang, t.meta.title]);
 
+  // Bấm logo: phủ lại màn mở đầu, và bỏ phần #... trên địa chỉ để tải lại trang vẫn ra màn này.
+  const reopen = () => {
+    if (splash !== "off") return;
+    setReturning(true);
+    setSplash("cover");
+    if (!isPreview) window.history.replaceState(null, "", window.location.pathname);
+  };
+
+  const enter = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setSplash("opening");
+  };
+
   // Đổi ngôn ngữ tại chỗ để giữ nguyên vị trí đang đọc, đồng thời cập nhật địa chỉ trang.
   const changeLang = (next: Lang) => {
     setLang(next);
@@ -44,9 +58,9 @@ export function Home({ initialLang }: { initialLang: Lang }) {
 
   return (
     <>
-      {splash !== "off" && <Splash label={t.splash} onEnter={() => setSplash("opening")} onDone={() => setSplash("off")} />}
+      {splash !== "off" && <Splash label={t.splash} fade={returning} onEnter={enter} onDone={() => setSplash("off")} />}
       <div inert={covered}>
-        <Navigation t={t} onLangChange={changeLang} />
+        <Navigation t={t} onLangChange={changeLang} onLogo={reopen} />
         <main id="top">
           {/* Đổi key để hero diễn lại phần mở màn đúng lúc màn mở đầu tan ra. */}
           <Hero key={covered ? "waiting" : "live"} t={t} />
