@@ -28,5 +28,5 @@
   .columns ul { font-size: 20px; }
 }
 @media (hover: hover) {
-  .columns a[href]:hover { color: var(--text-brand); }
+  .columns a[href]:hover { color: var(--text-brand-secondary); }
 }

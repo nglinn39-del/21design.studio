@@ -19,4 +19,4 @@
   .sign { font-size: 20px; }
   .details p:first-child { font-size: 18px; }
 }
-@media (hover: hover) { .toggle:hover { color: var(--text-brand); } }
+@media (hover: hover) { .toggle:hover { color: var(--text-brand-secondary); } }

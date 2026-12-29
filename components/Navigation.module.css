@@ -16,7 +16,7 @@
 .menuLinks { width: 100%; }
 .menuLinks a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border-subtle); font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.15; }
 .menuStart { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; line-height: 1; }
-.menuStart svg { color: var(--text-brand); }
+.menuStart svg { color: var(--text-brand-secondary); }
 .menu .language { display: flex; }
 
 @media (min-width: 768px) {
@@ -33,5 +33,5 @@
   .scrolled .bar { max-width: 1392px; margin: 12px auto; }
 }
 @media (hover: hover) {
-  .links a:hover, .menuLinks a:hover { color: var(--text-brand); }
+  .links a:hover, .menuLinks a:hover, .menuStart:hover { color: var(--text-brand-secondary); }
 }
