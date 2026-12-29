@@ -2,7 +2,8 @@
 .intro { display: grid; justify-items: start; align-content: start; gap: 24px; padding-right: 32px; }
 .label { font-size: var(--label); font-weight: 600; line-height: 1.5; color: var(--text-muted); }
 .text { color: var(--text-muted); }
-.item { border-bottom: 1px solid var(--border-default); }
+.item { position: relative; padding-bottom: 1px; }
+.item::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--border-default); }
 .toggle { display: grid; grid-template-columns: 32px minmax(0, 1fr) 24px; align-items: center; gap: 24px; width: 100%; min-height: 80px; padding: 24px 0; text-align: left; font-family: var(--font-display); font-size: var(--h3); font-weight: 600; line-height: 1.3; }
 .number { color: var(--accent-secondary); }
 .sign { font-family: var(--font-body); font-size: 28px; font-weight: 400; line-height: 32px; text-align: center; color: var(--text-muted); }
@@ -20,3 +21,10 @@
   .details p:first-child { font-size: 18px; }
 }
 @media (hover: hover) { .toggle:hover { color: var(--text-brand-secondary); } }
+
+/* Đường kẻ chạy từ trái sang phải, tên dịch vụ trồi theo */
+:global(html[data-motion]) .item:not([data-shown]) h3 { opacity: 0; }
+:global(html[data-motion]) .item:not([data-shown])::after { transform: scaleX(0); }
+:global(html[data-motion]) .item[data-shown] h3 { animation: rise 0.7s calc(var(--i) * 60ms + 80ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+:global(html[data-motion]) .item[data-shown]::after { transform-origin: left; animation: line 0.9s calc(var(--i) * 60ms) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+@keyframes line { from { transform: scaleX(0); } }

@@ -14,3 +14,11 @@
 }
 
 @keyframes appear { from { opacity: 0; } }
+
+/* Trôi chậm hơn trang khi cuộn, tạo chiều sâu */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .graphic { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+  }
+}
+@keyframes drift { to { transform: translateY(120px); } }

@@ -73,16 +73,16 @@ export function Inquiry({ t }: { t: Dictionary }) {
 
   return (
     <section className={styles.wrap} id="contact">
-      <div className={`dark ${styles.panel}`}>
+      <div className={`dark panel-grow ${styles.panel}`}>
         <div className={styles.intro}>
-          <h2 className="h2">
+          <h2 className="h2" data-reveal="title">
             {inquiry.heading.main}
             <br />
             <span className="script" style={{ color: "var(--text-brand-secondary)" }}>{inquiry.heading.script}</span>
           </h2>
-          <p className="lead">{inquiry.intro}</p>
+          <p className="lead" data-reveal="rise">{inquiry.intro}</p>
         </div>
-        <form className={styles.form} onSubmit={submit} noValidate>
+        <form className={styles.form} data-reveal="fields" onSubmit={submit} noValidate>
           <div className={styles.field}>
             <label htmlFor="inquiry-name">{inquiry.name}</label>
             <input type="text" autoComplete="name" placeholder={inquiry.namePlaceholder} {...fieldProps("name")} />

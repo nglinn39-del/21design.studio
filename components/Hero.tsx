@@ -10,7 +10,7 @@ export function Hero({ t }: { t: Dictionary }) {
     <section className={styles.hero}>
       <HeroGraphic />
       <div className={`container ${styles.inner}`}>
-        <h1 className="display">
+        <h1 className="display hero-title">
           {hero.line1}
           <span className={`script ${styles.write}`} style={{ color: "var(--text-brand)" }}>{hero.script1}</span>
           <br />

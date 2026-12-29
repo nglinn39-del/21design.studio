@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import { links } from "@/lib/site";
 import { Button } from "./Button";
@@ -15,17 +15,17 @@ export function Services({ t }: { t: Dictionary }) {
     <section className={`container ${styles.section}`} id="services">
       <div className={styles.intro}>
         <p className={styles.label}>{services.label}</p>
-        <h2 className="h2">
+        <h2 className="h2" data-reveal="title">
           {services.heading.main} <span className="script" style={{ color: "var(--text-brand)" }}>{services.heading.script}</span>
         </h2>
-        <p className={`lead ${styles.text}`}>{services.intro}</p>
+        <p className={`lead ${styles.text}`} data-reveal="rise">{services.intro}</p>
         <Button href={links.process} variant="secondary" arrow>{services.cta}</Button>
       </div>
       <ul>
-        {services.items.map((item) => {
+        {services.items.map((item, index) => {
           const isOpen = open === item.id;
           return (
-            <li key={item.id} className={`${styles.item} ${isOpen ? styles.open : ""}`}>
+            <li key={item.id} className={`${styles.item} ${isOpen ? styles.open : ""}`} data-reveal="row" style={{ "--i": index } as CSSProperties}>
               <h3>
                 <button type="button" className={styles.toggle} aria-expanded={isOpen} aria-controls={`service-${item.id}`} onClick={() => setOpen(isOpen ? null : item.id)}>
                   <span className={styles.number}>{item.number}</span>

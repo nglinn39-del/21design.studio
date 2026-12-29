@@ -1,5 +1,5 @@
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; }
-.panel { display: grid; gap: 40px; padding: 32px 20px; border-radius: 24px; background: var(--bg-canvas); color: var(--text-primary); }
+.panel { --corner: 24px; display: grid; gap: 40px; padding: 32px 20px; border-radius: 24px; background: var(--bg-canvas); color: var(--text-primary); }
 .intro { display: grid; align-content: center; gap: 24px; }
 .intro p { max-width: 540px; color: var(--text-secondary); }
 .form { --bg-inverse: #231f1b; --text-inverse: #f9f8f3; --text-primary: #231f1b; --text-secondary: #4d4843; --text-muted: #6f6a64; --border-default: #d7d2c8; display: grid; gap: 24px; min-width: 0; padding: 48px 20px; border-radius: 24px; background: var(--bg-surface); color: var(--text-primary); font-size: var(--field); }
@@ -31,3 +31,12 @@
   .panel { grid-template-columns: minmax(0, 496fr) minmax(0, 640fr); gap: 80px; padding: 64px; }
   .form { padding: 48px; }
 }
+
+/* Các ô của form lần lượt hiện từ trên xuống */
+:global(html[data-motion]) .form:not([data-shown]) > * { opacity: 0; }
+:global(html[data-motion]) .form[data-shown] > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.form > :nth-child(2) { animation-delay: 0.08s !important; }
+.form > :nth-child(3) { animation-delay: 0.16s !important; }
+.form > :nth-child(4) { animation-delay: 0.24s !important; }
+.form > :nth-child(5) { animation-delay: 0.32s !important; }
+.form > :nth-child(6) { animation-delay: 0.4s !important; }

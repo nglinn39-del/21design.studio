@@ -11,6 +11,7 @@ import { Hero } from "./Hero";
 import { Inquiry } from "./Inquiry";
 import { Navigation } from "./Navigation";
 import { Process } from "./Process";
+import { Reveal } from "./Reveal";
 import { Services } from "./Services";
 import { Work } from "./Work";
 
@@ -43,6 +44,7 @@ export function Home({ initialLang }: { initialLang: Lang }) {
       <Footer t={t} />
       <BackToTop label={t.footer.top} />
       <Cursor />
+      <Reveal />
     </>
   );
 }

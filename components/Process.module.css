@@ -30,3 +30,19 @@
   .orbit { max-width: 712px; margin-top: 74px; margin-bottom: 65px; }
 }
 @media (hover: hover) { .step:hover:not([aria-pressed="true"]) { background: var(--bg-accent); } }
+
+/* Vòng tròn vẽ ra theo chiều kim đồng hồ, tới bước nào thì bước đó bật ra */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+:global(html[data-motion]) .orbit:not([data-shown]) > * { opacity: 0; }
+:global(html[data-motion]) .orbit[data-shown] .ring { mask: conic-gradient(#000 var(--sweep), transparent 0); animation: sweep 1.6s 0.1s cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+:global(html[data-motion]) .orbit[data-shown] .step { animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+:global(html[data-motion]) .orbit[data-shown] .step:nth-of-type(2) { animation-delay: 0.5s; }
+:global(html[data-motion]) .orbit[data-shown] .step:nth-of-type(3) { animation-delay: 0.75s; }
+:global(html[data-motion]) .orbit[data-shown] .step:nth-of-type(4) { animation-delay: 1s; }
+:global(html[data-motion]) .orbit[data-shown] .step:nth-of-type(5) { animation-delay: 1.25s; }
+:global(html[data-motion]) .orbit[data-shown] .description { animation: appear 0.6s 0.5s backwards; }
+.description span { display: block; animation: swap 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes sweep { from { --sweep: 0deg; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } }

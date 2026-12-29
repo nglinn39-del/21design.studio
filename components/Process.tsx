@@ -12,28 +12,28 @@ export function Process({ t }: { t: Dictionary }) {
 
   return (
     <section className="container" id="process">
-      <div className={`dark ${styles.panel}`}>
+      <div className={`dark panel-grow ${styles.panel}`}>
         <p className={styles.label}>
           <img src={asset("/images/symbol.svg")} alt="" width={24} height={24} />
           {process.label}
         </p>
-        <h2 className="h2">
+        <h2 className="h2" data-reveal="title">
           {process.headline.primary} <span className={styles.muted}>{process.headline.secondary}</span>
         </h2>
 
-        <div className={styles.orbit}>
+        <div className={styles.orbit} data-reveal="orbit">
           <div className={styles.ring} />
           {process.steps.map((step) => (
             <button key={step.id} type="button" className={styles.step} aria-pressed={step.id === current.id} onClick={() => setActive(step.id)}>
               {step.label}
             </button>
           ))}
-          <p className={styles.description} aria-live="polite">{current.description}</p>
+          <p className={styles.description} aria-live="polite"><span key={current.id}>{current.description}</span></p>
         </div>
 
         <ol className={styles.list}>
           {process.steps.map((step) => (
-            <li key={step.id}>
+            <li key={step.id} data-reveal="rise">
               <h3>{step.label}</h3>
               <p>{step.description}</p>
             </li>

@@ -270,9 +270,35 @@ const SCENES: Record<string, () => ReactNode> = {
   "finance-investment": Finance,
 };
 
+/** Khung wireframe vẽ ra trước khi ảnh hiện: hộp [x, y, rộng, cao, bo góc, xoay] và dòng chữ [x, y, dài]. Khớp vị trí trong ảnh thật. */
+const WIRES: Record<string, { boxes: number[][]; lines: number[][] }> = {
+  crm: { boxes: [[241, 33, 128, 314, 22, -2], [393, 82, 122, 312, 22, 5]], lines: [[28, 283, 172], [28, 325, 160]] },
+  "viettel-post": { boxes: [[82, 122, 396, 244, 10, 0], [40, 361, 480, 12, 6, 0], [100, 170, 82, 74, 6, 0], [194, 170, 82, 74, 6, 0], [288, 170, 82, 74, 6, 0], [382, 170, 78, 74, 6, 0]], lines: [[112, 78, 336]] },
+  "leadly-ai": { boxes: [[196, 26, 168, 354, 26, 0], [236, 94, 88, 74, 24, 0], [210, 318, 140, 46, 8, 0]], lines: [[226, 206, 108], [240, 220, 80]] },
+  aura: { boxes: [[262, 36, 146, 322, 24, -4], [378, 94, 146, 330, 24, 3], [34, 217, 38, 38, 19, 0]], lines: [[84, 236, 80], [34, 287, 176], [34, 311, 194]] },
+  "joie-talk": { boxes: [[24, 84, 176, 330, 24, 0], [360, 84, 176, 330, 24, 0], [188, 50, 188, 366, 26, 0]], lines: [[212, 110, 140], [212, 130, 90]] },
+  "finance-investment": { boxes: [[268, 66, 214, 350, 26, 0], [88, 24, 200, 392, 26, 0], [104, 92, 168, 86, 10, 0], [104, 206, 168, 96, 10, 0]], lines: [[104, 66, 110]] },
+};
+
+function Wireframe({ id }: { id: string }) {
+  const wire = WIRES[id];
+  if (!wire) return null;
+  return (
+    <svg className={styles.wire} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <rect className={styles.wireFrame} x="0.5" y="0.5" width={W - 1} height={H - 1} rx="12" />
+      {wire.boxes.map(([x, y, w, h, r, turn], i) => (
+        <rect key={i} pathLength={1} x={x} y={y} width={w} height={h} rx={r} transform={`rotate(${turn} ${x + w / 2} ${y + h / 2})`} />
+      ))}
+      {wire.lines.map(([x, y, w], i) => <path key={i} pathLength={1} d={`M${x} ${y}h${w}`} />)}
+    </svg>
+  );
+}
+
 /** Bằng thời gian `--a` chạy về 0 trong file CSS. */
 const LEAVE_MS = 650;
 const TOUCH_PLAY_MS = 5200;
+/** Màn cảm ứng: đợi wireframe chuyển thành ảnh thật xong rồi mới diễn. */
+const TOUCH_WAIT_MS = 1500;
 
 type Phase = "rest" | "play" | "leave";
 
@@ -342,8 +368,10 @@ export function ProjectThumb({ id, image, alt }: { id: string; image: string; al
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      play();
-      timer = window.setTimeout(leave, TOUCH_PLAY_MS);
+      timer = window.setTimeout(() => {
+        play();
+        timer = window.setTimeout(leave, TOUCH_PLAY_MS);
+      }, TOUCH_WAIT_MS);
     }, { threshold: 0.8 });
     observer.observe(node);
     return () => {
@@ -353,7 +381,8 @@ export function ProjectThumb({ id, image, alt }: { id: string; image: string; al
   }, [ready]);
 
   return (
-    <div ref={ref} className={styles.thumb} data-phase={phase}>
+    <div ref={ref} className={styles.thumb} data-phase={phase} data-reveal="wire">
+      <Wireframe id={id} />
       <img src={asset(image)} alt={alt} width={1120} height={814} loading="lazy" />
       {near && Scene && <div className={styles.scene} aria-hidden="true"><Scene /></div>}
     </div>
