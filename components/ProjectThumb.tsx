@@ -66,7 +66,7 @@ function Crm() {
       <Group at={[305, 190]} motion="fly" vars={{ "--ix": -85, "--iy": 85, "--ir": -75, "--iry": 60, "--is": 0.6, "--x": -14, "--y": -2, "--r": -5, "--s": 0.13 }}>
         <Piece src={`${dir}/phone-1.webp`} frame={[236.85, 28.64, 136.33, 323.33]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
       </Group>
-      <Group at={[454, 239]} motion="fly" vars={{ "--ix": 330, "--iy": -330, "--ir": 75, "--iry": -60, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
+      <Group at={[454, 239]} motion="fly" vars={{ "--ix": 85, "--iy": -85, "--ir": 32, "--iry": -24, "--is": 0.6, "--x": 6, "--y": -14, "--r": 5, "--s": 0.16, "--wait": "0.12s" }}>
         <Piece src={`${dir}/phone-2.webp`} frame={[385.92, 77.29, 136, 323.33]} motion="sway" vars={{ "--y": 7, "--time": "3.6s" }} />
       </Group>
     </>
