@@ -1,35 +1,27 @@
-.button { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 15px 23px; border: 1px solid transparent; border-radius: 999px; font-size: var(--button); font-weight: 600; line-height: 1; white-space: nowrap; transition: border-color 0.3s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 15px 23px; border: 1px solid transparent; border-radius: 999px; font-size: var(--button); font-weight: 600; line-height: 1; white-space: nowrap; transition: background-color 0.45s ease, color 0.18s ease 0.06s, border-color 0.45s ease; }
 .primary { background: var(--bg-inverse); color: var(--text-inverse); }
 .secondary { border-color: var(--border-default); color: var(--text-primary); }
 .accent { background: var(--accent-strong); color: var(--text-inverse); }
 .button:disabled { opacity: 0.4; cursor: default; }
-.button:active:not(:disabled) { transform: scale(0.97); }
 
-/* Vệt màu tròn loang từ điểm chuột (--x, --y do ButtonContent đặt); mặc định loang từ giữa mép dưới cho bàn phím. */
-.fill { position: absolute; inset: -1px; z-index: -1; overflow: hidden; border-radius: inherit; }
-.fill::before { content: ""; position: absolute; left: var(--x, 50%); top: var(--y, 100%); width: var(--d, 220%); aspect-ratio: 1; border-radius: 50%; background: var(--accent-strong); transform: translate(-50%, -50%) scale(0); transition: transform 0.55s cubic-bezier(0.3, 0.6, 0.2, 1); }
-.accent .fill::before { background: var(--bg-inverse); }
+/* --go: 0 lúc nghỉ, 1 lúc hover. Mọi chuyển động trong nút tính từ số này. */
+.button { --go: 0; }
+.label, .arrow, .stem, .head { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease; }
+.arrow { flex: none; overflow: visible; }
+/* Thân dài thêm 8px, chữ lùi 4px nên cả cụm vẫn nằm chính giữa nút. */
+.label, .arrow { transform: translateX(calc(var(--go) * -4px)); }
+.stem { transform-origin: 1px 50%; transform: scaleX(calc(1 + var(--go) * 0.667)); }
+.head { transform: translateX(calc(var(--go) * 8px)); }
 
-/* Bản đọc cho trình đọc màn hình, vì chữ hiển thị bị tách từng chữ cái. */
-.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Nút không có sẵn mũi tên */
+.alone { transform: translateX(calc(var(--go) * -10px)); }
+.hiddenArrow { position: absolute; right: 13px; top: calc(50% - 6px); opacity: var(--go); transform: translateX(calc((1 - var(--go)) * -8px)); }
+.hiddenArrow .stem { transform: scaleX(calc(0.3 + var(--go) * 0.7)); transform-origin: 13px 50%; }
+.hiddenArrow .head { transform: none; }
 
-/* Mỗi chữ cái có một bản sao nằm ngay dưới (text-shadow); hover thì cả hai cùng trượt lên một dòng.
-   Bản sao mang sẵn màu chữ lúc hover, nên không cần đổi màu chữ giữa chừng. */
-.label, .arrow { display: inline-block; overflow: hidden; margin-block: -0.3em; line-height: 1.6; }
-.label > span, .arrow > span { display: inline-block; white-space: pre; transition: transform 0.45s cubic-bezier(0.5, 0, 0.1, 1); }
-.label > span { text-shadow: 0 1.6em var(--text-inverse); transition-delay: calc(var(--i) * 0.16s); }
-.arrow > span { text-shadow: -1.6em 0 var(--text-inverse); transition-delay: 0.08s; }
-
-.button:focus-visible:not(:disabled) .fill::before { transform: translate(-50%, -50%) scale(1); }
-.button:focus-visible:not(:disabled) .label > span { transform: translateY(-1.6em); }
-.button:focus-visible:not(:disabled) .arrow > span { transform: translateX(1.6em); }
+.primary:focus-visible:not(:disabled), .secondary:focus-visible { --go: 1; background: var(--accent-strong); border-color: transparent; color: var(--text-inverse); }
+.accent:focus-visible { --go: 1; background: var(--bg-inverse); }
 @media (hover: hover) {
-  .secondary:hover { border-color: transparent; }
-  .button:hover:not(:disabled) .fill::before { transform: translate(-50%, -50%) scale(1); }
-  .button:hover:not(:disabled) .label > span { transform: translateY(-1.6em); }
-  .button:hover:not(:disabled) .arrow > span { transform: translateX(1.6em); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .button .label > span, .button .arrow > span { transform: none !important; }
-  .button:is(:hover, :focus-visible):not(:disabled) { color: var(--text-inverse); }
+  .primary:hover:not(:disabled), .secondary:hover { --go: 1; background: var(--accent-strong); border-color: transparent; color: var(--text-inverse); }
+  .accent:hover { --go: 1; background: var(--bg-inverse); }
 }
