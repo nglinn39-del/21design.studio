@@ -8,7 +8,6 @@
 .item svg { flex: none; color: var(--text-secondary); }
 .social svg { color: var(--text-muted); }
 .legal { padding-top: 32px; border-top: 1px solid var(--border-default); font-size: 15px; line-height: 1.6; text-align: center; color: var(--text-secondary); }
-.top { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--bg-inverse); color: var(--text-inverse); transition: background-color 0.2s; }
 
 @media (min-width: 768px) {
   .footer { padding: 32px 24px; }
@@ -30,5 +29,4 @@
 }
 @media (hover: hover) {
   .columns a[href]:hover { color: var(--text-brand); }
-  .top:hover { background: #5383b5; color: #231f1b; }
 }

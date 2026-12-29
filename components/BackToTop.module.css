@@ -1,0 +1,8 @@
+/* Dưới menu mobile (z-index 9) để không đè lên khi menu mở. */
+.top { position: fixed; right: max(20px, calc((100vw - 1440px) / 2 + 20px)); bottom: 20px; z-index: 8; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--bg-inverse); color: var(--text-inverse); opacity: 0; visibility: hidden; transition: background-color 0.2s, color 0.2s, opacity 0.2s, visibility 0.2s; }
+.shown { opacity: 1; visibility: visible; }
+.onDark { background: #5383b5; color: #231f1b; }
+
+@media (hover: hover) {
+  .top:hover { background: #5383b5; color: #231f1b; }
+}

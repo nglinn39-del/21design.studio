@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getDictionary, type Lang } from "@/content/dictionary";
 import { isPreview } from "@/lib/site";
+import { BackToTop } from "./BackToTop";
 import { Cta } from "./Cta";
 import { Cursor } from "./Cursor";
 import { Footer } from "./Footer";
@@ -40,6 +41,7 @@ export function Home({ initialLang }: { initialLang: Lang }) {
         <Inquiry t={t} />
       </main>
       <Footer t={t} />
+      <BackToTop label={t.footer.top} />
       <Cursor />
     </>
   );

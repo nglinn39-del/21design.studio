@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/content/dictionary";
 import { asset, links } from "@/lib/site";
-import { ArrowUp, ArrowUpRight, MailIcon, PhoneIcon, PinIcon } from "./icons";
+import { ArrowUpRight, MailIcon, PhoneIcon, PinIcon } from "./icons";
 import { SiteLink } from "./SiteLink";
 import styles from "./Footer.module.css";
 
@@ -45,7 +45,6 @@ export function Footer({ t }: { t: Dictionary }) {
         </div>
         <p className={styles.legal}>© 2026 21design.studio</p>
       </div>
-      <a className={styles.top} href="#top" aria-label={t.footer.top}><ArrowUp /></a>
     </footer>
   );
 }
