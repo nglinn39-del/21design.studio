@@ -1,8 +1,9 @@
 /* --edge: khoảng cách từ nút tới mép phải và mép dưới. */
-.splash { --edge: var(--gutter); position: fixed; inset: 0; z-index: 30; overflow: hidden; background: var(--bg-canvas); color: var(--text-primary); cursor: pointer; touch-action: none; user-select: none; }
+.splash { --edge: var(--gutter); --tone: 0.72; position: fixed; inset: 0; z-index: 30; overflow: hidden; background: var(--bg-canvas); color: var(--text-primary); cursor: pointer; touch-action: none; user-select: none; }
 .splash[data-fade] { animation: cover 0.45s ease-out backwards; }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* --tone: độ sáng của biểu tượng, bằng vòng chữ sáng nhất (vòng 4, 5 trong Splash.tsx). */
 /* Cỡ biểu tượng quyết định cỡ của mọi vòng chữ (Splash.tsx đo từ đây). */
 .symbol { position: absolute; top: 50%; left: 50%; width: 197px; height: auto; translate: -50% -50%; opacity: 0; }
 @media (min-width: 768px) { .symbol { width: 266px; } }
@@ -19,7 +20,7 @@
 /* Vòng sáng lan ra đều đặn, gợi ý bấm. */
 .enter::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: ping 2.4s 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
 
-.splash[data-ready] .symbol { opacity: 1; animation: focus 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.splash[data-ready] .symbol { opacity: var(--tone); animation: focus 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .splash[data-ready] .enter { opacity: 1; animation: rise 0.8s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 /* Vào trang: biểu tượng phóng qua người xem và nhòe đi, nút biến mất. */
@@ -29,6 +30,6 @@
 
 @keyframes focus { from { opacity: 0; filter: blur(24px); scale: 0.86; } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
-@keyframes through { from { opacity: 1; } 40% { opacity: 1; } to { opacity: 0; scale: 2.4; filter: blur(14px); } }
+@keyframes through { from { opacity: var(--tone); } 40% { opacity: var(--tone); } to { opacity: 0; scale: 2.4; filter: blur(14px); } }
 @keyframes ping { from { box-shadow: 0 0 0 0 rgb(249 248 243 / 0.5); } 70%, to { box-shadow: 0 0 0 20px rgb(249 248 243 / 0); } }
 @keyframes cover { from { opacity: 0; } }
