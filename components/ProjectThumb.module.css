@@ -271,21 +271,27 @@
   mask-image: conic-gradient(from -12deg, #000 var(--end), transparent var(--end));
 }
 
-/* Lúc card vào màn hình: wireframe vẽ ra, rồi ảnh thật quét từ trái sang phải phủ lên. */
-.wire { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; fill: none; stroke: var(--accent-secondary); stroke-width: 1.5; stroke-linecap: round; }
-.wire * { vector-effect: none; }
-.wireFrame { fill: var(--bg-surface); stroke: var(--border-default); }
-.wire rect:not(.wireFrame) { fill: var(--bg-surface); }
-.thumb img { position: relative; }
-:global(html[data-motion]) .thumb:not([data-shown]) img { opacity: 0; }
-:global(html[data-motion]) .thumb[data-shown] { --wait: 0s; }
-@media (min-width: 1000px) { :global(html[data-motion]) li:nth-child(even) > .thumb[data-shown] { --wait: 0.18s; } }
-:global(html[data-motion]) .thumb[data-shown] .wire { animation: wire 1.75s var(--wait) backwards; }
-:global(html[data-motion]) .thumb[data-shown] .wire :is(rect, path):not(.wireFrame) { stroke-dasharray: 1; animation: draw 0.75s calc(var(--wait) + 0.1s) cubic-bezier(0.5, 0, 0.2, 1) backwards; }
-:global(html[data-motion]) .thumb[data-shown] img { animation: wipe 0.85s calc(var(--wait) + 0.8s) cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-@keyframes wire { 0% { opacity: 0; } 12%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* Lúc card vào màn hình: khung mở ra với ảnh còn mờ, rồi độ nét quét từ trái sang phải,
+   cùng ý "lấy nét ống kính" với biểu tượng 21 ở hero và logo ở footer. */
+.thumb .soft { position: absolute; inset: 0; visibility: hidden; filter: blur(20px); transform: scale(1.1); }
+.thumb .sharp { position: relative; }
+:global(html[data-motion]) .thumb:not([data-shown]) .sharp { opacity: 0; }
+:global(html[data-motion]) .thumb[data-shown] { --wait: 0s; animation: open 1.6s var(--wait) cubic-bezier(0.1, 0.8, 0.1, 1) backwards; }
+@media (min-width: 1000px) { :global(html[data-motion]) li:nth-child(even) > .thumb[data-shown] { --wait: 0.16s; } }
+:global(html[data-motion]) .thumb[data-shown] .soft { animation: soft 1.6s var(--wait) linear both; }
+:global(html[data-motion]) .thumb[data-shown] .sharp { animation: settle 1.6s var(--wait) cubic-bezier(0.2, 0.7, 0.1, 1) backwards, sharpen 1.15s calc(var(--wait) + 0.35s) cubic-bezier(0.45, 0.05, 0.4, 1) backwards; }
+@keyframes open {
+  from { clip-path: inset(9% 9% round 28px); opacity: 0; }
+  30% { opacity: 1; }
+  to { clip-path: inset(0 0 round 12px); }
+}
+/* Ảnh mờ đứng yên để máy chỉ phải tính độ mờ một lần. */
+@keyframes soft { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes settle { from { transform: scale(1.12); } }
+@keyframes sharpen {
+  from { mask: linear-gradient(100deg, #000 38%, transparent 62%) 100% 0 / 260% 100% no-repeat; }
+  to { mask: linear-gradient(100deg, #000 38%, transparent 62%) 0 0 / 260% 100% no-repeat; }
+}
 @media (prefers-reduced-motion: reduce) {
   .scene { display: none; }
 }
