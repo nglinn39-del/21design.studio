@@ -93,22 +93,22 @@ export function Inquiry({ t }: { t: Dictionary }) {
             <input type="email" autoComplete="email" placeholder={inquiry.emailPlaceholder} {...fieldProps("email")} />
             {error("email")}
           </div>
-          <fieldset className={styles.group}>
-            <legend>{inquiry.interests}</legend>
+          <div className={styles.group} role="group" aria-labelledby="inquiry-interests">
+            <p id="inquiry-interests">{inquiry.interests}</p>
             <div className={styles.chips}>
               {inquiry.interestOptions.map((option, index) => (
                 <label key={index} className={styles.chip}><input type="checkbox" name="interests" value={index} />{option}</label>
               ))}
             </div>
-          </fieldset>
-          <fieldset className={styles.group}>
-            <legend>{inquiry.budget}</legend>
+          </div>
+          <div className={styles.group} role="radiogroup" aria-labelledby="inquiry-budget">
+            <p id="inquiry-budget">{inquiry.budget}</p>
             <div className={styles.chips}>
               {inquiry.budgetOptions.map((option, index) => (
                 <label key={index} className={styles.chip}><input type="radio" name="budget" value={index} />{option}</label>
               ))}
             </div>
-          </fieldset>
+          </div>
           <div className={styles.field}>
             <label htmlFor="inquiry-message">{inquiry.message}</label>
             <textarea placeholder={inquiry.messagePlaceholder} {...fieldProps("message")} />
