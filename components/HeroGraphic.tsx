@@ -167,7 +167,9 @@ function run(canvas: HTMLCanvasElement, image: HTMLImageElement, onReady: () => 
   let frame = 0;
   let last = 0;
   let clock = 0;
-  let visible = true;
+  // Khi màn mở đầu còn che thì chưa vẽ; lúc khách vào, Home.tsx dựng lại hero từ đầu.
+  const covered = canvas.closest("[inert]") !== null;
+  let visible = !covered;
 
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
@@ -215,7 +217,7 @@ function run(canvas: HTMLCanvasElement, image: HTMLImageElement, onReady: () => 
   const onContextLost = () => { cancelAnimationFrame(frame); onLost(); };
 
   // Ngừng vẽ khi hero đã cuộn khỏi màn hình.
-  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); });
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting && !covered; play(); });
   observer.observe(canvas);
   window.addEventListener("pointermove", onMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
