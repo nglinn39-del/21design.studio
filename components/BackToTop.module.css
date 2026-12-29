@@ -5,5 +5,5 @@
 .onDark { background: #e38a63; color: #231f1b; }
 
 @media (hover: hover) {
-  .top:hover { background: var(--bg-accent); color: var(--text-inverse); }
+  .top:hover { background: var(--accent-strong); color: var(--text-inverse); }
 }
