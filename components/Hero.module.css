@@ -20,7 +20,7 @@
 }
 @media (min-width: 1280px) {
   .inner h1 { max-width: 925px; }
-  .graphic { display: block; position: absolute; top: 0; left: calc(50% + 138px); width: 582px; height: 622px; }
+  .graphic { display: block; position: absolute; top: 61px; left: min(calc(50% + 163px), calc(100% - 500px)); width: 538px; height: 529px; }
   .inner { gap: 64px; padding-block: 96px; }
   .details { grid-template-columns: minmax(0, 652fr) minmax(0, 508fr); gap: 120px; }
   .meta { flex-wrap: nowrap; justify-content: space-between; gap: 24px; }

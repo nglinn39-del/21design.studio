@@ -7,7 +7,7 @@ export function Hero({ t }: { t: Dictionary }) {
   const { hero } = t;
   return (
     <section className={styles.hero}>
-      <img className={styles.graphic} src={asset("/images/hero-21.webp")} alt="" width={582} height={622} />
+      <img className={styles.graphic} src={asset("/images/hero-21.webp")} alt="" width={538} height={529} />
       <div className={`container ${styles.inner}`}>
         <h1 className="display">
           {hero.line1}
