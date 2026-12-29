@@ -22,7 +22,7 @@ const ui = {
     splash: "Bắt đầu",
     nav: { top: "Home", work: "Dự án", studio: "Studio", start: "Nhận tư vấn", openMenu: "Mở menu", closeMenu: "Đóng menu", language: "Ngôn ngữ", home: "21design.studio, về màn mở đầu" },
     hero: {
-      line1: "Đẹp thôi ", script1: "chưa đủ,", line2: "thiết kế phải ", script2: "hiệu quả.",
+      line1: "Sản phẩm số ", script1: "kể trọn", line2: "câu chuyện ", script2: "của bạn.",
       facts: [["Kinh nghiệm", "13+ năm"], ["Đã thiết kế", "20+ app, website & dashboard"], ["Phản hồi", "Trong một ngày làm việc"]],
       intro: "21design là studio tư vấn và triển khai giải pháp thiết kế app, website, dashboard cho doanh nghiệp và cá nhân. Chúng mình đồng hành cùng bạn từ lúc lên ý tưởng đến khi bàn giao và ra mắt.",
       work: "Xem dự án", book: "Nhận tư vấn miễn phí",
@@ -54,7 +54,7 @@ const ui = {
     splash: "Start",
     nav: { top: "Home", work: "Work", studio: "Studio", start: "Get advice", openMenu: "Open menu", closeMenu: "Close menu", language: "Language", home: "21design.studio, back to the opening screen" },
     hero: {
-      line1: "Good looks ", script1: "aren’t enough,", line2: "design has ", script2: "to work.",
+      line1: "Digital design ", script1: "that tells", line2: "the story ", script2: "of your brand.",
       facts: [["Experience", "13+ years"], ["Designed", "20+ apps, websites & dashboards"], ["Reply time", "Within one business day"]],
       intro: "21design is a studio that advises on and delivers app, website and dashboard design solutions for businesses and individuals. We work with you from the first idea to handoff and launch.",
       work: "View work", book: "Get a free consultation",
