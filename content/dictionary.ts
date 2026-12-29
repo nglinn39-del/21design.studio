@@ -16,15 +16,15 @@ const projects = [
 const ui = {
   vi: {
     meta: {
-      title: "21design.studio — Thiết kế UI/UX app, website, dashboard",
-      description: "Studio UI/UX tại Việt Nam, thiết kế app, website và dashboard cho doanh nghiệp. Hai designer hơn 10 năm kinh nghiệm trực tiếp làm. Tư vấn 30 phút miễn phí.",
+      title: "21design.studio — Tư vấn và thiết kế app, website, dashboard",
+      description: "Studio tư vấn và triển khai giải pháp thiết kế app, website, dashboard cho doanh nghiệp và cá nhân. Hơn 13 năm kinh nghiệm. Tư vấn 30 phút miễn phí.",
     },
     splash: "Bắt đầu",
     nav: { top: "Home", work: "Dự án", studio: "Studio", start: "Nhận tư vấn", openMenu: "Mở menu", closeMenu: "Đóng menu", language: "Ngôn ngữ", home: "21design.studio, về màn mở đầu" },
     hero: {
-      line1: "Thiết kế ", script1: "app & website", line2: "giúp khách hàng ", script2: "dễ dùng, dễ mua.",
-      facts: [["Kinh nghiệm", "10+ năm mỗi designer"], ["Đã thiết kế", "20+ app, website & dashboard"], ["Phản hồi", "Trong một ngày làm việc"]],
-      intro: "21design là studio UI/UX cho doanh nghiệp cần làm sản phẩm số mới hoặc cải thiện sản phẩm đang khó dùng. Hai designer trực tiếp làm dự án của bạn, từ nghiên cứu người dùng đến bàn giao cho dev.",
+      line1: "Biến ", script1: "ý tưởng", line2: "thành app & website ", script2: "sẵn sàng ra mắt.",
+      facts: [["Kinh nghiệm", "13+ năm"], ["Đã thiết kế", "20+ app, website & dashboard"], ["Phản hồi", "Trong một ngày làm việc"]],
+      intro: "21design là studio tư vấn và triển khai giải pháp thiết kế app, website, dashboard cho doanh nghiệp và cá nhân. Chúng mình đồng hành cùng bạn từ lúc lên ý tưởng đến khi bàn giao và ra mắt.",
       work: "Xem dự án", book: "Nhận tư vấn miễn phí",
     },
     work: { heading: "Dự án đã làm", all: "Xem tất cả dự án" },
@@ -48,15 +48,15 @@ const ui = {
   },
   en: {
     meta: {
-      title: "21design.studio — UI/UX design for apps, websites, dashboards",
-      description: "UI/UX studio in Vietnam designing apps, websites and dashboards for businesses. Two designers with 10+ years of experience each. Free 30-minute consultation.",
+      title: "21design.studio — App, website and dashboard design",
+      description: "Studio in Vietnam advising on and delivering app, website and dashboard design for businesses and individuals. 13+ years of experience. Free 30-minute consultation.",
     },
     splash: "Start",
     nav: { top: "Home", work: "Work", studio: "Studio", start: "Get advice", openMenu: "Open menu", closeMenu: "Close menu", language: "Language", home: "21design.studio, back to the opening screen" },
     hero: {
-      line1: "We design ", script1: "apps & websites", line2: "your customers find ", script2: "easy to use.",
-      facts: [["Experience", "10+ years per designer"], ["Designed", "20+ apps, websites & dashboards"], ["Reply time", "Within one business day"]],
-      intro: "21design is a UI/UX studio for businesses building a new digital product or fixing one that is hard to use. Two designers work on your project directly, from user research to developer handoff.",
+      line1: "We turn ", script1: "ideas", line2: "into apps & websites ", script2: "ready to launch.",
+      facts: [["Experience", "13+ years"], ["Designed", "20+ apps, websites & dashboards"], ["Reply time", "Within one business day"]],
+      intro: "21design is a studio that advises on and delivers app, website and dashboard design solutions for businesses and individuals. We work with you from the first idea to handoff and launch.",
       work: "View work", book: "Get a free consultation",
     },
     work: { heading: "Selected work", all: "View all projects" },
