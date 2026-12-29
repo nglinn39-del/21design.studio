@@ -142,8 +142,9 @@ function run(canvas: HTMLCanvasElement, image: HTMLImageElement, onReady: () => 
   if (!gl || !program) throw new Error("webgl");
 
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = WIDTH * ratio;
-  canvas.height = HEIGHT * ratio;
+  // Vẽ theo cỡ hiển thị thật (CSS có thể phóng to) để hạt phim không bị nhòe.
+  canvas.width = Math.round((canvas.offsetWidth || WIDTH) * ratio);
+  canvas.height = Math.round((canvas.offsetHeight || HEIGHT) * ratio);
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.useProgram(program);
 
@@ -206,9 +207,9 @@ function run(canvas: HTMLCanvasElement, image: HTMLImageElement, onReady: () => 
   const onMove = (event: PointerEvent) => {
     if (event.pointerType !== "mouse" || !visible) return;
     const box = canvas.getBoundingClientRect();
-    const x = event.clientX - box.left;
-    const y = event.clientY - box.top;
-    const inside = x > 0 && y > 0 && x < box.width && y < box.height;
+    const x = ((event.clientX - box.left) / box.width) * WIDTH;
+    const y = ((event.clientY - box.top) / box.height) * HEIGHT;
+    const inside = x > 0 && y > 0 && x < WIDTH && y < HEIGHT;
     if (inside && pointer.lens < 0.05) { pointer.x = x; pointer.y = y; }
     if (inside) { pointer.tx = x; pointer.ty = y; }
     pointer.active = inside;
