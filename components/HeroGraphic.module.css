@@ -2,17 +2,16 @@
 .graphic { display: none; }
 
 @media (min-width: 1280px) {
-  /* --s: độ lớn so với cỡ gốc 418px. Phóng quanh giữa mép trên của biểu tượng, nên mép trên đứng yên,
-     phần dưới ăn xuống sau đoạn giới thiệu. */
+  /* Theo Figma: biểu tượng rộng 520px, --s là độ lớn so với cỡ gốc 418px. Mép trên của biểu tượng cách mép trên trang 121px. */
   .graphic {
-    --s: 1.3;
+    --s: 1.245;
     display: block; position: absolute;
     top: calc(121px - 60px * var(--s));
-    left: calc(min(50% + 43px, 100% - 620px) + 269px - 269px * var(--s));
+    left: min(calc(50% + 20px), calc(100% - 700px));
     width: calc(538px * var(--s)); height: calc(529px * var(--s));
   }
   /* Phần nằm sau đoạn giới thiệu nhạt đi một chút để chữ đủ tương phản (4.5:1). */
-  .still, .canvas { mask-image: linear-gradient(#000 58%, rgb(0 0 0 / 0.86) 66%); }
+  .still, .canvas { mask-image: linear-gradient(#000 68%, rgb(0 0 0 / 0.86) 74%); }
   .still { width: 100%; height: 100%; }
   /* Rộng hơn hình tĩnh 30px mỗi bên để vùng mờ lúc mở đầu không bị cắt. */
   .canvas { position: absolute; top: calc(-30px * var(--s)); left: calc(-30px * var(--s)); width: calc(598px * var(--s)); height: calc(589px * var(--s)); opacity: 0; }
@@ -22,8 +21,6 @@
   /* Chờ canvas; nếu quá 2 giây chưa chạy được thì hiện hình tĩnh. */
   .graphic[data-mode="waiting"] .still { animation: appear 0.6s 2s backwards; }
 }
-
-@media (min-width: 1440px) { .graphic { --s: 1.45; } }
 
 @keyframes appear { from { opacity: 0; } }
 

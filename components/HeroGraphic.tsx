@@ -59,11 +59,11 @@ void main() {
 
   // Vùng quanh con trỏ được lấy nét.
   float near = 1.0 - smoothstep(0.25, 1.0, distance(px, pointer) / lensRadius);
-  float sigma = max(24.0 * t * (1.0 - lens * near), 0.0) + extra;
+  float sigma = max(19.3 * t * (1.0 - lens * near), 0.0) + extra;
   sigma = min(sqrt(sigma * sigma + 4.0), 31.9);
 
   // Hạt phim: xê dịch điểm lấy mẫu, giống hiệu ứng Texture trong Figma.
-  vec2 grain = (hash(floor(px / 1.1) + seed) - 0.5) * 8.0;
+  vec2 grain = (hash(floor(px / 1.6) + seed) - 0.5) * 8.0;
   vec2 q = (px + grain) / SIZE;
 
   float i = sigma < 4.0 ? 0.0 : sigma < 9.0 ? 1.0 : sigma < 16.0 ? 2.0 : sigma < 23.0 ? 3.0 : 4.0;
