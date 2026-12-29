@@ -1,4 +1,4 @@
-.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; }
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
 .panel { --corner: 24px; display: grid; gap: 40px; padding: 32px 20px; border-radius: 24px; background: var(--bg-canvas); color: var(--text-primary); }
 .intro { display: grid; align-content: center; gap: 24px; }
 .intro p { max-width: 540px; color: var(--text-secondary); }
@@ -22,12 +22,10 @@
 @media (pointer: coarse) { .field input, .field textarea { font-size: 16px; } }
 
 @media (min-width: 768px) {
-  .wrap { padding-inline: 40px; }
   .panel { padding: 48px 40px; }
   .form { padding: 48px 40px; }
 }
 @media (min-width: 1280px) {
-  .wrap { padding-inline: 48px; }
   .panel { grid-template-columns: minmax(0, 496fr) minmax(0, 640fr); gap: 80px; padding: 64px; }
   .form { padding: 48px; }
 }

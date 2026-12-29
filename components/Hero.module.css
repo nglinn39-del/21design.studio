@@ -10,7 +10,7 @@
 .meta { display: flex; flex-wrap: wrap; gap: 20px 24px; }
 .meta div { display: grid; gap: 8px; align-content: start; }
 .meta dd { font-size: 17px; font-weight: 600; line-height: 1.5; }
-.intro { display: grid; gap: 24px; }
+.intro { display: grid; gap: 24px; text-wrap: pretty; }
 .buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .book { width: 100%; min-height: 58px; }
 
