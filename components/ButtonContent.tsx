@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./Button.module.css";
 
 /** Mũi tên vẽ bằng nét: thân là một nét riêng để kéo dài được, đầu mũi tên trượt theo. */
@@ -13,12 +16,30 @@ function Arrow({ hidden = false }: { hidden?: boolean }) {
 /**
  * Ruột nút. Có mũi tên: hover thì thân mũi tên vươn dài thêm.
  * Không mũi tên: hover thì chữ nhích sang trái, một mũi tên hiện ra bên phải. Bề rộng nút không đổi.
+ * Cả hai: khung chọn kiểu Figma bật ra quanh nút, có 4 chốt góc và nhãn ghi kích thước thật của nút.
  */
 export function ButtonContent({ label, arrow = false }: { label: string; arrow?: boolean }) {
+  const size = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const tag = size.current;
+    const button = tag?.closest<HTMLElement>("a, button");
+    if (!tag || !button) return;
+    const observer = new ResizeObserver(() => {
+      tag.textContent = `${button.offsetWidth} × ${button.offsetHeight}`;
+    });
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <span className={arrow ? styles.label : `${styles.label} ${styles.alone}`}>{label}</span>
       <Arrow hidden={!arrow} />
+      <span className={styles.selection} aria-hidden="true">
+        <i /><i /><i /><i />
+        <span ref={size} className={styles.size} />
+      </span>
     </>
   );
 }
