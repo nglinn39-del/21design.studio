@@ -1,5 +1,5 @@
 .hero { position: relative; padding-top: 96px; overflow: hidden; }
-.inner { position: relative; display: grid; gap: 44px; padding-block: 80px 56px; isolation: isolate; }
+.inner { position: relative; display: grid; gap: 44px; padding-block: 100px 56px; isolation: isolate; }
 .details { position: relative; display: grid; gap: 24px; padding-block: 25px 24px; }
 .details::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--border-default); transform-origin: left; animation: line 1.1s 0.3s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
 .meta div, .intro { animation: rise 0.8s 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
@@ -12,7 +12,7 @@
 .meta dd { font-size: 18px; font-weight: 600; line-height: 1.5; }
 .intro { display: grid; gap: 24px; text-wrap: pretty; }
 .buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.book { width: 100%; min-height: 58px; }
+.book { min-height: 60px; }
 
 /* Chữ nhấn: cụm đầu hiện dần như đang viết tay, cụm sau từ mờ thành nét.
    Phần đệm bù bằng lề âm để nét móc của chữ không bị cắt mà bố cục không đổi. */
@@ -30,18 +30,25 @@
 }
 
 @media (min-width: 768px) {
-  .inner h1 { max-width: 688px; }
+  /* Dòng có chữ viết tay cao hơn dòng thường, theo Figma. */
+  .inner h1 { max-width: 688px; font-size: 60px; line-height: 1.15; }
+  .write, .focus { line-height: 101px; }
+  .line2 { position: relative; top: -8px; }
+  .write { margin-left: calc(6px - 0.25em); }
   .inner { gap: 64px; padding-block: 120px 88px; }
   .details { gap: 32px; }
   /* Xếp dọc như mobile để chừa bên phải cho biểu tượng 21. */
   .meta { flex-direction: column; gap: 24px; }
   .meta dd { font-size: 20px; }
   .buttons { flex-direction: row; }
-  .book { width: auto; min-height: 48px; }
+  .book { min-height: 48px; }
 }
 @media (min-width: 1280px) {
   /* Luôn chừa chỗ cho 3 dòng để biểu tượng 21 không đè lên đoạn giới thiệu. */
-  .inner h1 { max-width: 850px; min-height: 3.24em; align-content: center; }
+  .inner h1 { max-width: 850px; min-height: 312px; align-content: center; font-size: var(--display); line-height: var(--display-leading); }
+  .write, .focus { line-height: 108px; }
+  .line2 { top: -10px; }
+  .write { margin-left: -0.25em; }
   .inner { gap: 64px; padding-block: 96px; }
   .details { grid-template-columns: minmax(0, 652fr) minmax(0, 508fr); gap: 120px; }
   .meta { flex-flow: row nowrap; justify-content: space-between; gap: 24px; }

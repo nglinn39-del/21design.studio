@@ -1,10 +1,10 @@
-/* Biểu tượng 21 nằm ở nền hero, vị trí tính từ đường kẻ dưới headline.
+/* Biểu tượng 21 nằm ở nền hero, vị trí tính từ mép trên của hero (ngay dưới header).
    --w: bề rộng biểu tượng. --x, --y: mép trái và mép trên của biểu tượng.
    --fade, --dim: từ đây trở xuống nhạt đi một chút để chữ nằm trên đủ tương phản (4.5:1). */
 .graphic {
-  --w: 62vw;
-  --x: calc(100% - var(--w));
-  --y: -14px;
+  --w: min(34vw, 150px);
+  --x: calc(100% - var(--gutter) - var(--w));
+  --y: 0px;
   --fade: 0%;
   --dim: 0.82;
   --drift: 30px;
@@ -25,10 +25,11 @@
 .graphic[data-mode="waiting"] .still { animation: appear 0.6s 2s backwards; }
 
 @media (min-width: 768px) {
-  .graphic { --w: 50vw; --y: -72px; --fade: 80%; --dim: 0.86; --drift: 60px; }
+  /* Mép dưới đứng yên khi biểu tượng lớn dần theo màn. */
+  .graphic { --w: 37vw; --y: calc(492px - var(--w)); --dim: 1; --drift: 60px; }
 }
 @media (min-width: 1280px) {
-  .graphic { --w: 520px; --x: min(calc(50% + 95px), calc(100% - 577px)); --y: -414px; --fade: 74%; --drift: 120px; }
+  .graphic { --w: 520px; --x: min(calc(50% + 95px), calc(100% - 625px)); --y: 25px; --fade: 78%; --dim: 0.82; --drift: 120px; }
 }
 
 @keyframes appear { from { opacity: 0; } }

@@ -9,15 +9,15 @@ export function Hero({ t }: { t: Dictionary }) {
   return (
     <section className={styles.hero}>
       <div className={`container ${styles.inner}`}>
+        <HeroGraphic />
         <h1 className="display hero-title">
           {hero.line1}
           <span className={`script ${styles.write}`} style={{ color: "var(--text-brand)" }}>{hero.script1}</span>
           <br />
-          {hero.line2}
+          <span className={styles.line2}>{hero.line2}</span>
           <span className={`script ${styles.focus}`} style={{ color: "var(--text-brand-secondary)" }}>{hero.script2}</span>
         </h1>
         <div className={styles.details}>
-          <HeroGraphic />
           <dl className={styles.meta}>
             {hero.facts.map(([label, value]) => (
               <div key={label}><dt className="caption">{label}</dt><dd>{value}</dd></div>
