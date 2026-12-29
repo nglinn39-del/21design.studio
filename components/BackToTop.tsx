@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "./icons";
 import styles from "./BackToTop.module.css";
 
-/** Nút về đầu trang: ghim ở đáy màn hình, hiện khi bắt đầu cuộn, đổi sang màu xanh (như lúc hover) khi chạm vùng nền tối để không bị chìm. */
+/** Nút về đầu trang: ghim ở đáy màn hình, hiện khi bắt đầu cuộn, đổi sang màu cam sáng khi chạm vùng nền tối để không bị chìm. */
 export function BackToTop({ label }: { label: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [shown, setShown] = useState(false);

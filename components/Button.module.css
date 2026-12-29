@@ -4,7 +4,7 @@
 .accent { background: var(--bg-accent); color: var(--text-inverse); }
 .button:disabled { opacity: 0.4; cursor: default; }
 @media (hover: hover) {
-  .primary:hover:not(:disabled) { background: #5383b5; color: #231f1b; }
-  .secondary:hover { background: rgb(83 131 181 / 0.85); border-color: transparent; }
+  .primary:hover:not(:disabled) { background: var(--bg-accent); color: var(--text-inverse); }
+  .secondary:hover { background: var(--bg-accent); border-color: transparent; color: var(--text-inverse); }
   .accent:hover { background: rgb(35 31 27 / 0.85); }
 }
