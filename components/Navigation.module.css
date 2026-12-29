@@ -1,5 +1,5 @@
 .header { display: flow-root; position: sticky; top: 0; z-index: 10; height: 96px; margin-bottom: -96px; pointer-events: none; }
-.bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; margin: 15px auto; max-width: 1440px; padding: 0 var(--gutter); border: 1px solid transparent; border-radius: 999px; pointer-events: auto; transition: background-color 0.25s, box-shadow 0.25s, max-width 0.25s, padding 0.25s, margin 0.25s; }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; margin: 15px auto; max-width: 1440px; padding: 0 calc(var(--gutter) - 1px); border: 1px solid transparent; border-radius: 999px; pointer-events: auto; transition: background-color 0.25s, box-shadow 0.25s, max-width 0.25s, padding 0.25s, margin 0.25s; }
 .logo img { width: 157px; height: 44px; transition: width 0.25s, height 0.25s; }
 .links { display: none; position: relative; color: var(--text-secondary); }
 .links a { position: relative; }
