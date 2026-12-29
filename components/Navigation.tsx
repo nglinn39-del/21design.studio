@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Dictionary, Lang } from "@/content/dictionary";
 import { asset, links } from "@/lib/site";
 import { Button } from "./Button";
@@ -34,9 +34,63 @@ function LanguageSwitch({ t, onLangChange }: SwitchProps) {
   );
 }
 
+/** Hình giọt màu xanh, cùng hình với con trỏ chuột của trang. */
+function Blob({ className }: { className: string }) {
+  return (
+    <svg className={className} width="32" height="32" viewBox="0 0 69 68" aria-hidden="true">
+      <path d="M69 35.4783C69 54.6882 57.4425 68 34.6725 68C15.6187 68 0 54.6882 0 35.4783C0 16.2684 14.3175 0 38.1225 0C57.1763 0 69 16.2684 69 35.4783Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+type Tab = "top" | "work" | "studio";
+
+const tabs: { id: Tab; href: string | null }[] = [
+  { id: "top", href: links.home },
+  { id: "work", href: links.work },
+  { id: "studio", href: links.studio },
+];
+
+/** Tab đang xem: Dự án khi phần Dự án nằm ở khoảng giữa màn hình, còn lại là Home. */
+function useCurrentTab() {
+  const [tab, setTab] = useState<Tab>("top");
+  useEffect(() => {
+    const update = () => {
+      const box = document.getElementById("work")?.getBoundingClientRect();
+      const line = window.innerHeight * 0.4;
+      setTab(box && box.top <= line && box.bottom > line ? "work" : "top");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return tab;
+}
+
 export function Navigation({ t, onLangChange, onLogo }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const tab = useCurrentTab();
+  const linksRef = useRef<HTMLElement>(null);
+  const [center, setCenter] = useState<number | null>(null);
+
+  // Hình giọt trượt tới giữa chữ của tab đang xem.
+  useEffect(() => {
+    const nav = linksRef.current;
+    if (!nav) return;
+    const place = () => {
+      const link = nav.querySelector<HTMLElement>("[aria-current]");
+      if (link?.offsetWidth) setCenter(link.offsetLeft + link.offsetWidth / 2);
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [tab, t.lang]);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -79,10 +133,9 @@ export function Navigation({ t, onLangChange, onLogo }: Props) {
           >
             <img src={asset("/images/logo.svg")} alt="" width={157} height={44} />
           </a>
-          <nav className={styles.links}>
-            <SiteLink href={links.home}>{t.nav.top}</SiteLink>
-            <SiteLink href={links.work}>{t.nav.work}</SiteLink>
-            <SiteLink href={links.studio}>{t.nav.studio}</SiteLink>
+          <nav className={styles.links} ref={linksRef}>
+            {center !== null && <span className={styles.marker} style={{ transform: `translateX(${center}px)` }}><Blob className={styles.blob} /></span>}
+            {tabs.map(({ id, href }) => <SiteLink key={id} href={href} current={tab === id}>{t.nav[id]}</SiteLink>)}
           </nav>
           <div className={styles.actions}>
             <LanguageSwitch t={t} onLangChange={onLangChange} />
@@ -105,9 +158,12 @@ export function Navigation({ t, onLangChange, onLogo }: Props) {
       {open && (
         <div className={styles.menu} id="menu">
           <nav className={styles.menuLinks}>
-            <SiteLink href={links.home} onClick={close}>{t.nav.top}<ArrowUpRight size={24} /></SiteLink>
-            <SiteLink href={links.work} onClick={close}>{t.nav.work}<ArrowUpRight size={24} /></SiteLink>
-            <SiteLink href={links.studio}>{t.nav.studio}<ArrowUpRight size={24} /></SiteLink>
+            {tabs.map(({ id, href }) => (
+              <SiteLink key={id} href={href} current={tab === id} onClick={close}>
+                <span className={styles.menuLabel}>{tab === id && <Blob className={styles.blob} />}{t.nav[id]}</span>
+                <ArrowUpRight size={24} />
+              </SiteLink>
+            ))}
           </nav>
           <SiteLink href={links.contact} className={styles.menuStart} onClick={close}>{t.nav.start}<ArrowUpRight size={24} /></SiteLink>
           <LanguageSwitch t={t} onLangChange={onLangChange} />

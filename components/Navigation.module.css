@@ -1,7 +1,14 @@
 .header { display: flow-root; position: sticky; top: 0; z-index: 10; height: 96px; margin-bottom: -96px; pointer-events: none; }
 .bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; margin: 15px auto; max-width: 1440px; padding: 0 var(--gutter); border: 1px solid transparent; border-radius: 999px; pointer-events: auto; transition: background-color 0.25s, box-shadow 0.25s, max-width 0.25s, padding 0.25s, margin 0.25s; }
 .logo img { width: 157px; height: 44px; transition: width 0.25s, height 0.25s; }
-.links { display: none; }
+.links { display: none; position: relative; color: var(--text-secondary); }
+.links a { position: relative; }
+/* Tab đang xem: chữ đen, hình giọt xanh 32px nằm sau, chính giữa chữ. */
+.links a[aria-current] { color: var(--text-primary); }
+.marker { position: absolute; top: 50%; left: 0; width: 0; height: 0; transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
+.blob { position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; translate: -50% -50%; color: var(--text-brand-secondary); }
+.menuLabel { position: relative; z-index: 0; }
+.menuLabel .blob { z-index: -1; }
 .actions { display: flex; align-items: center; gap: 24px; }
 .start, .language { display: none; }
 .menuButton { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border-subtle); border-radius: 999px; }
@@ -33,5 +40,5 @@
   .scrolled .bar { max-width: 1392px; margin: 12px auto; }
 }
 @media (hover: hover) {
-  .links a:hover, .menuLinks a:hover, .menuStart:hover { color: var(--text-brand-secondary); }
+  .links a:not([aria-current]):hover, .menuLinks a:not([aria-current]):hover, .menuStart:hover { color: var(--text-brand-secondary); }
 }
