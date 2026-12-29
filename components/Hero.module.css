@@ -11,8 +11,11 @@
 .meta div { display: grid; gap: 8px; align-content: start; }
 .meta dd { font-size: 18px; font-weight: 600; line-height: 1.5; }
 .intro { display: grid; gap: 24px; text-wrap: pretty; }
-.buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.book { min-height: 60px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Thu gọn một chút để hai nút cùng cỡ nằm ngang hàng trên điện thoại. */
+@media (max-width: 439px) { .buttons > * { padding-inline: 14px; font-size: 15px; } }
+@media (max-width: 374px) { .buttons > * { padding-inline: 11px; } }
+@media (min-width: 440px) { .buttons { gap: 16px; } }
 
 /* Chữ nhấn: cụm đầu hiện dần như đang viết tay, cụm sau từ mờ thành nét.
    Phần đệm bù bằng lề âm để nét móc của chữ không bị cắt mà bố cục không đổi. */
@@ -40,8 +43,6 @@
   /* Xếp dọc như mobile để chừa bên phải cho biểu tượng 21. */
   .meta { flex-direction: column; gap: 24px; }
   .meta dd { font-size: 20px; }
-  .buttons { flex-direction: row; }
-  .book { min-height: 48px; }
 }
 @media (min-width: 1280px) {
   /* Luôn chừa chỗ cho 3 dòng để biểu tượng 21 không đè lên đoạn giới thiệu. */

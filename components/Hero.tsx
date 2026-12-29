@@ -27,7 +27,7 @@ export function Hero({ t }: { t: Dictionary }) {
             <p className="lead">{hero.intro}</p>
             <div className={styles.buttons}>
               <Button href={links.work}>{hero.work}</Button>
-              <Button href={links.contact} variant="secondary" arrow className={styles.book}>{hero.book}</Button>
+              <Button href={links.contact} variant="secondary" arrow>{hero.book}</Button>
             </div>
           </div>
         </div>

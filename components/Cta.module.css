@@ -1,6 +1,6 @@
-.section { display: grid; gap: 28px; padding-block: var(--section); }
+.section { display: grid; justify-items: start; gap: 28px; padding-block: var(--section); }
 .section h2 { padding-bottom: 0.1em; }
 /* Nhỏ hơn một chút để câu viết tay nằm gọn một dòng trên mobile. */
 @media (max-width: 767px) { .section h2 :global(.script) { font-size: min(6.5vw, 45px); } }
-@media (min-width: 768px) { .section { gap: 32px; justify-items: start; } }
+@media (min-width: 768px) { .section { gap: 32px; } }
 @media (min-width: 1280px) { .section { gap: 0; grid-template-columns: 1fr auto; align-items: end; } }
