@@ -159,7 +159,7 @@ function Aura() {
       <Piece src={`${dir}/title.webp`} frame={title} box={[32, 256, 220, 73.4]} />
       <Piece src={`${dir}/title.webp`} frame={title} box={[74, 215.4, 178, 40.6]} />
       <Piece src={`${dir}/title.webp`} frame={title} box={[32, 215.4, 42, 40.6]} motion="beat" vars={{ "--s": 0.3 }} />
-      <Group at={[335, 230]} motion="fly" vars={{ "--iy": -430, "--ir": 25, "--irx": 60, "--is": 1.5, "--x": -20, "--y": 4, "--r": -7, "--s": 0.08 }}>
+      <Group at={[335, 230]} motion="rise" vars={{ "--iy": -220, "--ir": 6, "--x": -20, "--y": 4, "--r": -7, "--s": 0.08 }}>
         <Piece src={`${dir}/phone-back.webp`} frame={[251.67, 31, 167.33, 345.67]} motion="beat" at="50% 100%" vars={{ "--s": 0.035 }} />
       </Group>
       <Group at={[450, 407]} motion="rise" vars={{ "--iy": 370, "--x": 4, "--s": 0.14, "--wait": "0.15s" }}>
