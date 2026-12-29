@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { ButtonContent } from "./ButtonContent";
 import { SiteLink } from "./SiteLink";
 import styles from "./Button.module.css";
 
-type Props = { href: string | null; variant?: "primary" | "secondary" | "accent"; arrow?: boolean; className?: string; children: ReactNode };
+type Props = { href: string | null; variant?: "primary" | "secondary" | "accent"; arrow?: boolean; className?: string; children: string };
 
 export const buttonClass = (variant: "primary" | "secondary" | "accent" = "primary", extra = "") =>
   `${styles.button} ${styles[variant]} ${extra}`.trim();
@@ -10,8 +10,7 @@ export const buttonClass = (variant: "primary" | "secondary" | "accent" = "prima
 export function Button({ href, variant = "primary", arrow = false, className = "", children }: Props) {
   return (
     <SiteLink href={href} className={buttonClass(variant, className)}>
-      {children}
-      {arrow && <span aria-hidden="true">→</span>}
+      <ButtonContent label={children} arrow={arrow} />
     </SiteLink>
   );
 }

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import { inquiryEndpoint } from "@/lib/site";
 import { buttonClass } from "./Button";
+import { ButtonContent } from "./ButtonContent";
 import styles from "./Inquiry.module.css";
 
 type FieldName = "name" | "email" | "message";
@@ -114,7 +115,7 @@ export function Inquiry({ t }: { t: Dictionary }) {
             {error("message")}
           </div>
           <button type="submit" className={buttonClass("primary", styles.submit)} disabled={status === "sending"}>
-            {inquiry.submit}<span aria-hidden="true">→</span>
+            <ButtonContent label={inquiry.submit} arrow />
           </button>
           {(status === "sent" || status === "failed" || status === "notConnected") && (
             <p role="status" className={status === "sent" ? undefined : styles.error}>{inquiry[status]}</p>
