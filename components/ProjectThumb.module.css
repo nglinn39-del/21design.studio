@@ -26,7 +26,7 @@
 .group { inset: 0; }
 
 /* Ngoài lúc hover thì không khai báo animation, để máy không phải tính gì. */
-.thumb[data-phase="rest"] :is(.piece, .group, .glow), .thumb[data-phase="rest"] .piece::after { animation: none; }
+.thumb[data-phase="rest"] :is(.piece, .group), .thumb[data-phase="rest"] .piece::after { animation: none; }
 .thumb[data-phase="rest"] .slogan { opacity: 0; }
 
 /* Vào hover thì bật nhanh để cú bay ra dứt khoát, rời hover thì thu về êm hơn. */
@@ -37,8 +37,7 @@
 @keyframes camera { from { transform: scale(1); } to { transform: scale(calc(1 + var(--m) * 0.16)); } }
 
 /* Tách nhẹ lấy đà (i*) rồi khép vào vị trí mới. Không co giãn ở đây: to nhỏ chỉ do .zoom lo. */
-.fly, .rise { animation: fly 2s var(--wait, 0s) both; --ease: cubic-bezier(0.18, 1.2, 0.36, 1); }
-.rise { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+.fly { animation: fly 2s var(--wait, 0s) both; --ease: cubic-bezier(0.18, 1.2, 0.36, 1); }
 @keyframes fly {
   0% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-in-out; }
   24% { transform: translate(calc(var(--m) * var(--u) * var(--ix, 0)), calc(var(--m) * var(--u) * var(--iy, 0))) rotate(calc(var(--m) * var(--ir, 0) * 1deg)); animation-timing-function: var(--ease); }
@@ -52,7 +51,7 @@
   50% { transform: translateY(calc(var(--m) * var(--u) * var(--y, 0))) rotate(calc(var(--m) * var(--r, 0) * 1deg)) scale(calc(1 + var(--m) * var(--s, 0))); }
 }
 
-/* CRM: dải kính xoay nửa vòng và nở to theo điện thoại */
+/* CRM: dải kính (và Aura: hai ngôi sao) xoay rồi nở to theo điện thoại */
 .spin { animation: spin 2.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes spin {
   from { transform: rotate(0deg) scale(1); }
@@ -104,11 +103,6 @@
 }
 
 /* Leadly AI */
-.twinkle { animation: twinkle 2.2s calc(var(--i) * 1s) ease-in-out infinite both; }
-@keyframes twinkle {
-  0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
-  50% { transform: rotate(calc(var(--a) * var(--r, 0) * 1deg)) scale(calc(1 - var(--a) * 0.55)); opacity: calc(1 - var(--a) * 0.6); }
-}
 /* Quỹ đạo là elip bán trục 225 × 114 nghiêng 15 độ; chấm trắng xuất phát ở góc -18.2 độ. */
 .orbit {
   --angle: calc(-18.2deg + var(--a) * var(--p) * 360deg);
@@ -156,21 +150,13 @@
 @keyframes type2 { 0% { --p: 0; } 3%, 18% { --p: 1; } 29%, 100% { --p: 0; } }
 @keyframes type3 { 0% { --p: 0; } 3%, 29% { --p: 1; } 36%, 100% { --p: 0; } }
 
-/* Aura: mọi thứ đập theo cùng một nhịp 1 giây */
+/* Phập phồng theo nhịp 1 giây */
 .beat { animation: beat 1s infinite; }
 @keyframes beat {
   0% { transform: scale(1); animation-timing-function: ease-out; }
   18% { transform: scale(calc(1 + var(--m) * var(--s))); animation-timing-function: ease-in-out; }
   60%, 100% { transform: scale(1); }
 }
-.glow { position: absolute; width: 75%; aspect-ratio: 1; border-radius: 50%; opacity: 0; animation: glow 2s ease-in-out infinite; }
-.pink { right: -28%; top: -45%; background: radial-gradient(closest-side, rgb(190 40 170 / 0.75), transparent); }
-.cyan { left: -34%; bottom: -45%; background: radial-gradient(closest-side, rgb(60 215 250 / 0.7), transparent); animation-delay: -1s; }
-@keyframes glow {
-  0%, 100% { opacity: calc(var(--m) * 0.1); transform: scale(0.9); }
-  50% { opacity: var(--m); transform: scale(1.25); }
-}
-
 /* Joie Talk: ba màn bay hẳn ra khỏi khung theo ba hướng trái, phải, xuống; chỉ còn mèo ở giữa */
 .part { animation: part 1.5s both; }
 @keyframes part {

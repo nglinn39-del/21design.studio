@@ -159,21 +159,18 @@ function Aura() {
   return (
     <>
       <Piece src={`${dir}/bg.webp`} frame={PLATE} motion="camera" />
-      <div className={`${styles.glow} ${styles.pink}`} />
-      <div className={`${styles.glow} ${styles.cyan}`} />
-      <Piece src={`${dir}/star-2.webp`} frame={[199.9, 186.3, 13.33, 16.67]} motion="twinkle" vars={{ "--i": 0.3, "--r": 60 }} />
+      <Piece src={`${dir}/star-2.webp`} frame={[199.9, 186.3, 13.33, 16.67]} motion="spin" />
       <Group at={[0, 0]} motion="aside">
-        <Piece src={`${dir}/title.webp`} frame={title} box={[32, 256, 220, 73.4]} />
-        <Piece src={`${dir}/title.webp`} frame={title} box={[74, 215.4, 178, 40.6]} />
-        <Piece src={`${dir}/title.webp`} frame={title} box={[32, 215.4, 42, 40.6]} motion="beat" vars={{ "--s": 0.3 }} />
+        <Piece src={`${dir}/title.webp`} frame={title} />
       </Group>
-      <Group at={[400, 300]} motion="zoom" vars={{ "--peak": 0.25, "--end": 0.06 }}>
-        <Group at={[335, 230]} motion="rise" vars={{ "--iy": -40, "--ir": 3, "--y": 4, "--r": -4 }}>
-          <Piece src={`${dir}/phone-back.webp`} frame={[251.67, 31, 167.33, 345.67]} motion="beat" at="50% 100%" vars={{ "--s": 0.035 }} />
+      <Group at={[400, 330]} motion="zoom" vars={{ "--peak": 0.25, "--end": 0.06 }}>
+        <Group at={[335, 204]} motion="fly" vars={{ "--ix": -20, "--iy": -16, "--ir": -14, "--x": -8, "--y": -2, "--r": -5 }}>
+          <Piece src={`${dir}/phone-back.webp`} frame={[251.67, 31, 167.33, 345.67]} motion="sway" vars={{ "--y": -7, "--time": "3.6s" }} />
         </Group>
-        <Group at={[450, 407]} motion="rise" vars={{ "--iy": 50, "--x": 4, "--wait": "0.15s" }}>
-          <Piece src={`${dir}/phone-front.webp`} frame={[363.67, 82, 172.33, 325]} motion="beat" at="50% 100%" vars={{ "--s": 0.045 }} />
-          <Piece src={`${dir}/star-1.webp`} frame={[506, 70, 19.27, 24.97]} motion="twinkle" vars={{ "--i": 0, "--r": 60 }} />
+        {/* Ảnh máy trước bị cắt ở mép dưới khung nên chỉ được đi xuống, không đi lên. */}
+        <Group at={[450, 407]} motion="fly" vars={{ "--ix": 16, "--iy": 44, "--ir": 8, "--x": 6, "--y": 6, "--r": 5 }}>
+          <Piece src={`${dir}/phone-front.webp`} frame={[363.67, 82, 172.33, 325]} motion="sway" vars={{ "--y": 7, "--time": "3.6s" }} />
+          <Piece src={`${dir}/star-1.webp`} frame={[506, 70, 19.27, 24.97]} motion="spin" />
         </Group>
       </Group>
     </>
