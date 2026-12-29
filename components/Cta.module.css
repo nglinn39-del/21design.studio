@@ -1,4 +1,4 @@
-.section { padding-block: calc(var(--section) / 4) var(--section); overflow-x: clip; }
-.content { position: relative; display: grid; justify-items: center; gap: 28px; margin-top: -12px; text-align: center; }
-.content h2 { padding-bottom: 0.1em; text-wrap: balance; }
-@media (min-width: 768px) { .content { gap: 32px; margin-top: -40px; } }
+.section { display: grid; gap: 16px; padding-block: var(--section); }
+.section h2 { padding-bottom: 0.1em; }
+@media (min-width: 768px) { .section { gap: 0; justify-items: start; } }
+@media (min-width: 1280px) { .section { grid-template-columns: 1fr auto; align-items: end; } }
